@@ -17,12 +17,13 @@
     style.textContent =
       '.beta-entry-row{flex-wrap:wrap;cursor:pointer;}' +
       '.beta-entry-row .beta-entry-actions-v3{' +
-        'display:flex;justify-content:flex-end;gap:8px;flex-basis:100%;width:100%;' +
+        'display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:8px;flex-basis:100%;width:100%;' +
         'max-height:0;opacity:0;overflow:hidden;margin-top:0;pointer-events:none;' +
         'transition:max-height .2s ease,opacity .2s ease,margin-top .2s ease;' +
       '}' +
+      '.beta-entry-actions-v3 > .beta-reconcile-action{grid-column:1 / -1;}' +
       '.beta-entry-row[data-beta-actions-open-v3="1"] .beta-entry-actions-v3{' +
-        'max-height:78px;opacity:1;margin-top:10px;pointer-events:auto;' +
+        'max-height:190px;opacity:1;margin-top:10px;pointer-events:auto;' +
       '}';
     document.head.appendChild(style);
   }
@@ -33,6 +34,9 @@
 
     var actions = document.createElement('span');
     actions.className = 'beta-entry-actions-v3';
+    actions.inert = true;
+    var reconciled = row.dataset.reconciled === 'true';
+    var reconcileLabel = reconciled ? 'Abgleich aufheben' : 'Als abgeglichen markieren';
     actions.innerHTML =
       '<span class="action-icon-btn-wrap" data-beta-row-action-v3="edit">'+
         '<button type="button" class="action-icon-btn neutral" data-beta-row-action-v3="edit" aria-label="Bearbeiten" title="Bearbeiten">'+
@@ -43,7 +47,13 @@
         '<button type="button" class="action-icon-btn danger" data-beta-row-action-v3="delete" aria-label="Löschen" title="Löschen">'+
           '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>'+
         '</button><span class="action-icon-btn-label">Löschen</span>'+
+      '</span>'+
+      '<span class="action-icon-btn-wrap beta-reconcile-action">'+
+        '<button type="button" class="action-icon-btn '+(reconciled ? 'neutral' : 'success')+'" data-action="toggle-reconciled" aria-label="'+reconcileLabel+'">'+
+          '<span class="action-icon-btn-label">'+reconcileLabel+'</span>'+
+        '</button>'+
       '</span>';
+    actions.querySelector('[data-action="toggle-reconciled"]').dataset.id = row.dataset.id;
     row.appendChild(actions);
     return actions;
   }
@@ -54,8 +64,17 @@
     Array.prototype.forEach.call(list.querySelectorAll('.beta-entry-row'), function(r){
       if(r === exceptRow) return;
       r.removeAttribute('data-beta-actions-open-v3');
+      var actions = r.querySelector('.beta-entry-actions-v3');
+      if(actions) actions.inert = true;
     });
   }
+
+  document.addEventListener('keydown', function(e){
+    if(!betaList || !betaList.contains(e.target) || !e.target.classList.contains('beta-entry-row')) return;
+    if(e.key !== 'Enter' && e.key !== ' ') return;
+    e.preventDefault();
+    e.target.click();
+  });
 
   document.addEventListener('click', function(e){
     var row = e.target.closest && e.target.closest('.beta-entry-row');
@@ -63,7 +82,7 @@
     var list = document.getElementById('betaList');
     if(!list || !list.contains(row)) return;
 
-    // Der Abgleich-Kreis bleibt komplett beim vorhandenen Original-Handler.
+    // Der Abgleich-Button nutzt den vorhandenen Handler in index.html.
     if(e.target.closest('[data-action="toggle-reconciled"]')) return;
 
     var actionTarget = e.target.closest('[data-beta-row-action-v3]');
@@ -89,13 +108,14 @@
     }
 
     // Nur der nackte Zeilenklick wird abgefangen: statt direkt zu bearbeiten
-    // werden die beiden Aktionen auf-/zugeklappt.
+    // werden die Aktionen auf-/zugeklappt.
     e.preventDefault();
     e.stopPropagation();
     if(e.stopImmediatePropagation) e.stopImmediatePropagation();
 
-    makeActions(row);
+    var actions = makeActions(row);
     var isOpen = row.getAttribute('data-beta-actions-open-v3') === '1';
+    actions.inert = isOpen;
     closeOtherRows(row);
     if(isOpen){
       row.removeAttribute('data-beta-actions-open-v3');
