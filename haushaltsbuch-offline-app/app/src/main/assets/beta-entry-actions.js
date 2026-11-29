@@ -23,7 +23,7 @@
       '}' +
       '.beta-entry-actions-v3 > .beta-reconcile-action{grid-column:1 / -1;}' +
       '.beta-entry-row[data-beta-actions-open-v3="1"] .beta-entry-actions-v3{' +
-        'max-height:190px;opacity:1;margin-top:10px;pointer-events:auto;' +
+        'max-height:190px;opacity:1;margin-top:21px;pointer-events:auto;' +
       '}';
     document.head.appendChild(style);
   }
