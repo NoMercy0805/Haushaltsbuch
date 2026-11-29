@@ -7023,10 +7023,10 @@ var nativeStorage = {
                       '<span class="beta-entry-name"><span class="beta-entry-title">'+escapeHtml(e.title)+'</span>'+(e.recurring?'<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="var(--ink-soft)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2.1l4 4-4 4"/><path d="M3 12.6v-1a4 4 0 0 1 4-4h14"/><path d="M7 21.9l-4-4 4-4"/><path d="M21 11.4v1a4 4 0 0 1-4 4H3"/></svg>':'')+(e.category ? '<span class="beta-entry-sub" title="'+escapeHtml(e.category)+'">'+escapeHtml(e.category)+'</span>' : '')+'</span>'+
                     '</span>'+
                     '<span class="beta-entry-value">'+
-                      '<span class="beta-entry-amount" style="color:'+(sign>=0?'var(--savings)':'var(--expense)')+';">'+(sign>=0?'+':'-')+fmtEUR(e.amount)+'</span>'+
                       (e.reconciled
                         ? '<span class="beta-entry-status" role="img" aria-label="Abgeglichen"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>'
                         : '<span class="beta-entry-status" aria-hidden="true"></span>')+
+                      '<span class="beta-entry-amount" style="color:'+(sign>=0?'var(--savings)':'var(--expense)')+';">'+(sign>=0?'+':'-')+fmtEUR(e.amount)+'</span>'+
                     '</span>'+
                   '</div>';
         });
