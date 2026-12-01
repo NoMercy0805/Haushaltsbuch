@@ -6940,24 +6940,8 @@ var nativeStorage = {
   }
   function betaTypeSign(type){ return type === 'einnahme' ? 1 : -1; }
 
-  function reconcilePreviousBetaMonths(){
-    // Vergangene Kalendermonate werden beim Anzeigen automatisch abgeschlossen.
-    // Eintraege bleiben vollstaendig erhalten; nur das Abgleich-Flag wird gesetzt.
-    var today = new Date();
-    var currentMonthStart = String(today.getFullYear())+'-'+String(today.getMonth()+1).padStart(2,'0')+'-01';
-    var changed = false;
-    state.betaEntries.forEach(function(entry){
-      if(entry.date && entry.date < currentMonthStart && !entry.reconciled){
-        entry.reconciled = true;
-        changed = true;
-      }
-    });
-    if(changed) saveState();
-  }
-
   function renderBeta(){
     generateBetaRecurringOccurrences();
-    reconcilePreviousBetaMonths();
     renderBetaTemplatesList();
     renderBetaTitleSuggestionsSettings();
     document.getElementById('betaMonthLabel').textContent = MONTH_NAMES[betaViewMonth];
