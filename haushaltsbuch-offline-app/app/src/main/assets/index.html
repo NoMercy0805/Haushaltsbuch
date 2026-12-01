@@ -4644,12 +4644,8 @@ var nativeStorage = {
 
 
   var betaDayScrollRequest = 0;
-  function scrollBetaToToday(){
-    var today = new Date();
-    if(betaViewMonth !== today.getMonth() || betaViewYear !== today.getFullYear()){
-      betaViewMonth = today.getMonth(); betaViewYear = today.getFullYear();
-      renderBeta();
-    }
+  var betaTabScrollY = null;
+  function scrollBetaToEntry(date, entryId){
     var request = ++betaDayScrollRequest;
     var bar = document.getElementById('incomeExpenseBar');
     if(bar) bar.classList.add('collapsed');
@@ -4657,10 +4653,13 @@ var nativeStorage = {
       var panel = document.getElementById('tab-beta');
       if(request !== betaDayScrollRequest || !panel || !panel.classList.contains('active')) return;
       positionBetaMonthNav();
-      var date = localDateStr(today);
       var groups = Array.prototype.slice.call(document.querySelectorAll('#betaList .beta-day-group[data-date]'));
-      var target = groups.filter(function(group){ return group.dataset.date === date; })[0] ||
-        groups.filter(function(group){ return group.dataset.date < date; })[0] || groups[0];
+      var target = (entryId && findBetaRow(entryId)) ||
+        groups.find(function(group){ return group.dataset.date <= date; }) || groups[0];
+      if(!target){
+        window.scrollTo({top:0, behavior:'instant'});
+        return;
+      }
       var nav = document.querySelector('.beta-month-nav');
       if(!target || !nav) return;
       var top = window.scrollY + target.getBoundingClientRect().top - nav.getBoundingClientRect().bottom;
@@ -4671,10 +4670,19 @@ var nativeStorage = {
     setTimeout(alignDay, 240);
   }
 
+  function findBetaRow(id){
+    return document.querySelector('#betaList .beta-entry-row[data-id="'+CSS.escape(id)+'"]');
+  }
+
   function switchToTab(tabName){
     var btn = document.querySelector('nav.tabs button[data-tab="'+tabName+'"]');
     var panel = document.getElementById('tab-'+tabName);
     if(!panel) return;
+    var betaWasActive = document.getElementById('tab-beta').classList.contains('active');
+    if(betaWasActive && tabName !== 'beta'){
+      betaTabScrollY = window.scrollY;
+      ++betaDayScrollRequest;
+    }
     document.querySelectorAll('nav.tabs button').forEach(function(b){ b.classList.remove('active'); });
     document.querySelectorAll('.tab-panel').forEach(function(p){ p.classList.remove('active'); });
     if(btn) btn.classList.add('active');
@@ -4684,7 +4692,12 @@ var nativeStorage = {
       positionBetaBalanceBar();
       positionBetaMonthNav();
       renderBeta();
-      scrollBetaToToday();
+      if(betaTabScrollY === null){
+        betaTabScrollY = window.scrollY;
+        scrollBetaToEntry(localDateStr(new Date()));
+      } else if(!betaWasActive){
+        window.scrollTo({top:betaTabScrollY, behavior:'instant'});
+      }
     } else {
       var fabEl = document.getElementById('addEntryFab');
       var dialEl = document.getElementById('fabSpeedDial');
@@ -4697,7 +4710,6 @@ var nativeStorage = {
     else if(tabName === 'variabel') effectiveTabName = activeVariabelSubView;
     updateFabVisibilityForTab(effectiveTabName);
     // Nur die drei normalen Haupttabs beim Wechsel an den Seitenanfang setzen.
-    // Kontostand behaelt sein bestehendes automatisches Scrollen zum Buchungstag.
     if(tabName === 'buchungen' || tabName === 'variabel' || tabName === 'kredite'){
       window.scrollTo({top:0, behavior:'instant'});
       requestAnimationFrame(function(){
@@ -6940,6 +6952,7 @@ var nativeStorage = {
   }
   function betaTypeSign(type){ return type === 'einnahme' ? 1 : -1; }
 
+  var betaListMarkup = null;
   function renderBeta(){
     generateBetaRecurringOccurrences();
     renderBetaTemplatesList();
@@ -6983,10 +6996,10 @@ var nativeStorage = {
     dayOrder.sort(function(a,b){ return b.localeCompare(a); });
 
     var listEl = document.getElementById('betaList');
+    var html = '';
     if(dayOrder.length === 0){
-      listEl.innerHTML = '<div class="empty-state">'+(betaFilterMode==='unreconciled'?'Alles in diesem Monat ist abgeglichen.':'Noch keine Einträge in diesem Monat.')+'</div>';
+      html = '<div class="empty-state">'+(betaFilterMode==='unreconciled'?'Alles in diesem Monat ist abgeglichen.':'Noch keine Einträge in diesem Monat.')+'</div>';
     } else {
-      var html = '';
       dayOrder.forEach(function(dateKey){
         var dayEntries = dayGroups[dateKey];
         var dayTotal = dayEntries.reduce(function(s,e){ return s + betaTypeSign(e.type)*e.amount; }, 0);
@@ -7016,7 +7029,10 @@ var nativeStorage = {
         });
         html += '</div>';
       });
+    }
+    if(html !== betaListMarkup){
       listEl.innerHTML = html;
+      betaListMarkup = html;
     }
 
     // Laufender Kontostand: Summe aller Eintraege bis einschliesslich Ende
@@ -7057,6 +7073,7 @@ var nativeStorage = {
   }
 
   function switchBetaMonth(delta){
+    ++betaDayScrollRequest;
     var d = new Date(betaViewYear, betaViewMonth + delta, 1);
     betaViewMonth = d.getMonth();
     betaViewYear = d.getFullYear();
@@ -7275,6 +7292,7 @@ var nativeStorage = {
     document.getElementById('betaFilterRow').addEventListener('click', function(e){
       var btn = e.target.closest('[data-filter]');
       if(!btn) return;
+      ++betaDayScrollRequest;
       betaFilterMode = btn.dataset.filter;
       renderBeta();
     });
@@ -7285,6 +7303,7 @@ var nativeStorage = {
     document.getElementById('betaMonthPickerGrid').addEventListener('click', function(e){
       var btn = e.target.closest('[data-month]');
       if(!btn) return;
+      ++betaDayScrollRequest;
       betaViewMonth = parseInt(btn.dataset.month, 10);
       document.getElementById('betaMonthPickerOverlay').classList.remove('visible');
       renderBeta();
@@ -7292,6 +7311,7 @@ var nativeStorage = {
     document.getElementById('betaYearPickerGrid').addEventListener('click', function(e){
       var btn = e.target.closest('[data-year]');
       if(!btn) return;
+      ++betaDayScrollRequest;
       betaViewYear = parseInt(btn.dataset.year, 10);
       document.getElementById('betaYearPickerOverlay').classList.remove('visible');
       renderBeta();
@@ -7373,8 +7393,19 @@ var nativeStorage = {
           } else {
             toggleEntry.reconciled = false;
           }
+          var oldRow = findBetaRow(toggleEntry.id);
+          var offset = oldRow && oldRow.getBoundingClientRect().top;
+          var nextRow = null;
+          if(oldRow && betaFilterMode === 'unreconciled'){
+            var rows = Array.from(document.querySelectorAll('#betaList .beta-entry-row'));
+            nextRow = rows[rows.indexOf(oldRow) + 1];
+          }
           saveState();
           renderBeta();
+          var anchor = findBetaRow(toggleEntry.id) || (nextRow && findBetaRow(nextRow.dataset.id));
+          if(anchor && oldRow){
+            window.scrollTo({top:window.scrollY + anchor.getBoundingClientRect().top - offset, behavior:'instant'});
+          }
         }
         return;
       }
@@ -7549,10 +7580,13 @@ var nativeStorage = {
       var endDate = endDateEnabled ? document.getElementById('betaEndDateInput').value : null;
       if(!title || !date || isNaN(amount) || amount <= 0) return;
 
+      var entryId = editingBetaId;
+      var showSavedEntry = !entryId;
       if(editingBetaId){
         var entry = state.betaEntries.filter(function(x){ return x.id === editingBetaId; })[0];
         if(entry){
           var originalDate = entry.date;
+          showSavedEntry = originalDate !== date;
           entry.type = type; entry.title = title; entry.date = date; entry.amount = amount;
           entry.category = category; entry.reconciled = reconciled;
 
@@ -7592,16 +7626,20 @@ var nativeStorage = {
           newEntry.recurrenceEnd = endDate || null;
         }
         state.betaEntries.push(newEntry);
+        entryId = newEntry.id;
       }
       state.betaHiddenTitles = state.betaHiddenTitles.filter(function(t){ return t !== title; });
       saveState();
       generateBetaRecurringOccurrences();
       document.getElementById('addBetaOverlay').classList.remove('open');
       resetBetaForm();
-      var d = parseISO(date);
-      betaViewMonth = d.getMonth(); betaViewYear = d.getFullYear();
+      if(showSavedEntry){
+        var d = parseISO(date);
+        betaViewMonth = d.getMonth(); betaViewYear = d.getFullYear();
+        if(reconciled) betaFilterMode = 'all';
+      }
       renderBeta();
-      scrollBetaToToday();
+      if(showSavedEntry) scrollBetaToEntry(date, entryId);
     });
 
     document.getElementById('addBetaOverlay').addEventListener('click', function(e){
@@ -7618,7 +7656,7 @@ var nativeStorage = {
     document.getElementById('betaEntryForm').reset();
     document.getElementById('betaCategoryInput').dataset.manual='';
     betaRefreshCategorySelect();
-    document.getElementById('betaDateInput').value = todayISO();
+    document.getElementById('betaDateInput').value = localDateStr(new Date());
     document.getElementById('betaEndDateInput').style.display = 'none';
     updateBetaRecurringFieldsVisibility(true);
     var suggestBox = document.getElementById('betaTitleSuggestionsBox');
@@ -7820,12 +7858,7 @@ var nativeStorage = {
       if(document.hidden) performAutoBackup();
     });
     document.addEventListener('visibilitychange', function(){
-      if(!document.hidden){
-        var now = new Date();
-        betaViewMonth = now.getMonth();
-        betaViewYear = now.getFullYear();
-        renderBeta();
-      }
+      if(!document.hidden) renderBeta();
     });
     setInterval(performAutoBackup, 10 * 60 * 1000);
   }
