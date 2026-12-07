@@ -3659,11 +3659,6 @@ var nativeStorage = {
     return MONTH_NAMES[monthIndex].slice(0,3)+' '+year;
   }
 
-  // Simuliert die Schneeball-Methode: Alle Kredite behalten ihre Mindestrate,
-  // der gesamte monatliche Betrag (Summe aller Mindestraten + Extra) bleibt
-  // ueber die gesamte Laufzeit gleich - werden Kredite abbezahlt, fliesst ihre
-  // freigewordene Mindestrate automatisch als zusaetzliche Tilgung in den
-  // jeweils kleinsten noch offenen Kredit, notfalls kaskadierend im selben Monat.
   function getLoanCarryoverPct(loan){
     var v = loan && loan.carryoverPct;
     return (typeof v === 'number' && v >= 0 && v <= 100) ? v : 100;
@@ -3696,6 +3691,8 @@ var nativeStorage = {
     return (r > 0 && isFinite(r)) ? r : null;
   }
 
+  // Im Ablösemonat wird nur ein Anteil der ungenutzten letzten Rate
+  // weitergegeben. Ab dem Folgemonat zählt derselbe Anteil der vollen Rate.
   function simulateSnowball(extraPerMonth, maxMonths){
     var loans = state.loans.filter(function(l){ return l.remainingBalance > 0; })
                             .map(function(l){ return {id:l.id, name:l.name, balance:l.remainingBalance, monthlyPayment:l.monthlyPayment, monthlyRate:l.monthlyRate||null, carryoverPct:getLoanCarryoverPct(l), _counted:false}; });
@@ -3714,16 +3711,16 @@ var nativeStorage = {
     function markIfPaidOff(loan){
       if(loan.balance <= 0.005 && !loan._counted){
         loan._counted = true;
-        var lost = Math.round(loan.monthlyPayment * (100-loan.carryoverPct)/100 * 100)/100;
-        currentBudget = Math.round((currentBudget - lost)*100)/100;
+        var transferred = roundCents(loan.monthlyPayment * loan.carryoverPct / 100);
+        currentBudget = roundCents(currentBudget - loan.monthlyPayment + transferred);
       }
     }
 
     while(loans.some(function(l){ return l.balance > 0.005; }) && i < safetyLimit){
       i++;
-      var startBudget = currentBudget;
-      var budget = startBudget;
+      var budget = currentBudget;
       var detail = [];
+      var unusedForOtherExpenses = 0;
       loans.forEach(function(l){
         if(l.balance <= 0.005) return;
         var interestPortion = l.monthlyRate ? Math.round(l.balance * l.monthlyRate * 100)/100 : 0;
@@ -3734,8 +3731,14 @@ var nativeStorage = {
         l.balance = Math.round((l.balance - principalPortion)*100)/100;
         budget = Math.round((budget - pay)*100)/100;
         detail.push({id:l.id, name:l.name, rate:pay, extra:0, remainingAfter:l.balance});
-        markIfPaidOff(l);
+        if(l.balance <= 0.005){
+          var unusedRate = roundCents(Math.max(0, l.monthlyPayment - pay));
+          var transferred = roundCents(unusedRate * l.carryoverPct / 100);
+          unusedForOtherExpenses = roundCents(unusedForOtherExpenses + unusedRate - transferred);
+          markIfPaidOff(l);
+        }
       });
+      budget = roundCents(Math.max(0, budget - unusedForOtherExpenses));
       while(budget > 0.005 && loans.some(function(l){ return l.balance > 0.005; })){
         var target = loans.filter(function(l){ return l.balance > 0.005; })
                            .sort(function(a,b){ return a.balance - b.balance; })[0];
@@ -3753,7 +3756,7 @@ var nativeStorage = {
       var monthDate = new Date(refMonth.year, refMonth.month + (i-1), 1);
       months.push({
         month:i, monthLabel: monthAbbrevLabel(monthDate.getFullYear(), monthDate.getMonth()),
-        detail:detail, totalPaid: Math.round((startBudget-budget)*100)/100,
+        detail:detail, totalPaid: roundCents(detail.reduce(function(s,d){ return s+d.rate+d.extra; }, 0)),
         totalRemaining: Math.round(totalRemaining*100)/100
       });
     }
@@ -5416,7 +5419,7 @@ var nativeStorage = {
     var infoBtn = document.getElementById('tilgungInfoBtn');
     if(infoBtn){
       infoBtn.addEventListener('click', function(){
-        showMessage('Methode: Schneeball (kleinste Restschuld zuerst). Werden Kredite freigewordene Mindestraten frei, fließen sie automatisch als zusätzliche Tilgung in den nächsten Kredit.', {icon:'ℹ️'});
+        showMessage('Methode: Schneeball (kleinste Restschuld zuerst). Im Ablösemonat wird der eingestellte Prozentsatz des ungenutzten Teils der letzten Rate übertragen. Ab dem Folgemonat gilt er für die volle frei gewordene Rate.', {icon:'ℹ️'});
       });
     }
   }
