@@ -8186,6 +8186,20 @@ html[data-theme="dark"] :is(#incomeList,#fixedList,#invoiceList,#paidInvoicesLis
   gap: 10px;
 }
 #loanList .loan-item-progress { flex: 0 0 46px; }
+#loanList > .loan-card .loan-item-progress .loan-ring-track {
+  stroke: var(--entry-accent);
+  opacity: .4;
+}
+#loanList > .loan-card .loan-item-progress .loan-ring-fill {
+  background: var(--entry-accent);
+  background: conic-gradient(from -8deg,
+    color-mix(in srgb, var(--entry-accent) 78%, black) 8deg,
+    var(--entry-accent) var(--loan-ring-azure),
+    color-mix(in srgb, var(--entry-accent) 68%, white) var(--loan-ring-tip));
+}
+#loanList > .loan-card:has(> .loan-card-summary > .loan-item-progress)::before {
+  content: none;
+}
 #loanList .loan-card-summary-text { flex: 1; min-width: 0; }
 #loanList .loan-remaining { overflow-wrap: anywhere; }
 #loanList .loan-card-summary-text .loan-sub { gap: 6px; }
