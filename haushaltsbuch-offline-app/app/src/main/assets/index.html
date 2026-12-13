@@ -3216,6 +3216,11 @@ var nativeStorage = {
         var dateLabel = d ? String(d.getDate()).padStart(2,'0')+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+d.getFullYear() : '';
         var statusLabel = inv.paid ? 'Bezahlt' : (isOverdue ? 'Überfällig seit '+dateLabel : 'Fällig am '+dateLabel);
         html += '<div class="compact-list-row'+(inv.paid?' is-paid':'')+rowStatus+'" data-id="'+inv.id+'">'+
+                  '<span class="invoice-date" aria-hidden="true">'+
+                    (d && !isNaN(d.getTime())
+                      ? '<span>'+String(d.getDate()).padStart(2,'0')+'</span><span class="invoice-date-month">'+MONTH_NAMES[d.getMonth()].slice(0,3)+'</span>'
+                      : '–')+
+                  '</span>'+
                   '<span class="compact-name-wrap">'+
                     '<span class="compact-name">'+escapeHtml(inv.name)+'</span>'+
                     '<span class="compact-sub" style="'+(isOverdue?'color:var(--expense);':'')+'">'+statusLabel+'</span>'+
@@ -8229,6 +8234,22 @@ html[data-theme="dark"] :is(#incomeList,#fixedList,#invoiceList,#paidInvoicesLis
   background: var(--entry-accent);
   opacity: .55;
   pointer-events: none;
+}
+#invoiceList .compact-list-row::before { content: none; }
+#invoiceList .invoice-date {
+  flex: 0 0 32px;
+  margin-inline-end: 8px;
+  display: grid;
+  justify-items: center;
+  color: var(--entry-accent, var(--ink-soft));
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+#invoiceList .invoice-date-month {
+  font-size: 9px;
+  text-transform: uppercase;
 }
 .loan-payoff-heading {
   margin: 20px 0 8px;
