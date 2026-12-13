@@ -3210,20 +3210,20 @@ var nativeStorage = {
       } else {
         var isOverdue = !inv.paid && inv.dueDate && inv.dueDate < todayISO();
         var d = inv.dueDate ? parseISO(inv.dueDate) : null;
+        if(d && isNaN(d.getTime())) d = null;
         var now = new Date();
         var dueThisMonth = !inv.paid && d && d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear();
         var rowStatus = inv.paid ? '' : (dueThisMonth ? ' entry-status-due' : ' entry-status-clear');
         var dateLabel = d ? String(d.getDate()).padStart(2,'0')+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+d.getFullYear() : '';
-        var statusLabel = inv.paid ? 'Bezahlt' : (isOverdue ? 'Überfällig seit '+dateLabel : 'Fällig am '+dateLabel);
+        var statusLabel = d ? (isOverdue ? 'Überfällig seit ' : 'Fällig am ')+dateLabel : 'Keine Fälligkeit angegeben';
         html += '<div class="compact-list-row'+(inv.paid?' is-paid':'')+rowStatus+'" data-id="'+inv.id+'">'+
-                  '<span class="invoice-date" aria-hidden="true">'+
-                    (d && !isNaN(d.getTime())
-                      ? '<span>'+String(d.getDate()).padStart(2,'0')+'</span><span class="invoice-date-month">'+MONTH_NAMES[d.getMonth()].slice(0,3)+'</span>'
+                  '<span class="entry-due-date'+(isOverdue?' invoice-overdue':'')+'" role="img" aria-label="'+statusLabel+'" title="'+statusLabel+'">'+
+                    (d
+                      ? '<span>'+String(d.getDate()).padStart(2,'0')+'</span><span class="entry-due-date-sub">'+MONTH_NAMES[d.getMonth()].slice(0,3)+'</span>'
                       : '–')+
                   '</span>'+
                   '<span class="compact-name-wrap">'+
                     '<span class="compact-name">'+escapeHtml(inv.name)+'</span>'+
-                    '<span class="compact-sub" style="'+(isOverdue?'color:var(--expense);':'')+'">'+statusLabel+'</span>'+
                   '</span>'+
                   '<span class="compact-amount expense'+(isOverdue?' invoice-overdue':'')+'">'+fmtEUR(inv.amount)+'</span>'+
                   '<span class="compact-actions">'+
@@ -3410,9 +3410,11 @@ var nativeStorage = {
           else if((dueThisMonth && isPaidThisCycle(item)) || nothingDueRestOfYear(item)) vcStatus = ' entry-status-clear';
           html += '<div class="vc-card'+(payingVc === item.id ? ' expanded' : '')+vcStatus+'" data-id="'+item.id+'">'+
                     '<div class="vc-card-top">'+
+                      '<span class="entry-due-date" role="img" aria-label="Fällig im '+dueLabel+'" title="Fällig im '+dueLabel+'">'+
+                        '<span>'+MONTH_NAMES[dueDate.getMonth()].slice(0,3).toUpperCase()+'</span><span class="entry-due-date-sub">'+dueDate.getFullYear()+'</span>'+
+                      '</span>'+
                       '<span class="vc-name">'+escapeHtml(item.name)+'</span>'+
                       '<span class="vc-monthly">'+fmtEUR(item.monthlyAmount)+' <span class="vc-monthly-unit">/ Monat</span></span>'+
-                      '<span class="vc-summary-due">'+dueLabel+'</span>'+
                       '<span class="vc-summary-invoice">Letzte Rechnung: <strong>'+fmtEUR(item.actualAmount||0)+'</strong></span>'+
                     '</div>'+
                     '<div class="vc-detail-row"><span>Fälligkeit</span><span class="val">'+intervalLabel(item.interval, item.dueMonth, item.dueYear)+'</span></div>'+
@@ -8205,10 +8207,7 @@ html[data-theme="dark"] :is(#incomeList,#fixedList,#invoiceList,#paidInvoicesLis
   font-weight: 750;
 }
 :is(#invoiceList, #paidInvoicesList) .compact-name { font-weight: 800; }
-:is(#invoiceList, #paidInvoicesList) .compact-sub {
-  display: block;
-}
-#invoiceList .compact-amount.invoice-overdue { color: var(--expense); }
+#paidInvoicesList .compact-sub { display: block; }
 #vcList .vc-card,
 #potTransactions .compact-list-row {
   border: 0;
@@ -8235,10 +8234,9 @@ html[data-theme="dark"] :is(#incomeList,#fixedList,#invoiceList,#paidInvoicesLis
   opacity: .55;
   pointer-events: none;
 }
-#invoiceList .compact-list-row::before { content: none; }
-#invoiceList .invoice-date {
-  flex: 0 0 32px;
-  margin-inline-end: 8px;
+#invoiceList .compact-list-row::before,
+#vcList .vc-card::before { content: none; }
+.entry-due-date {
   display: grid;
   justify-items: center;
   color: var(--entry-accent, var(--ink-soft));
@@ -8247,7 +8245,12 @@ html[data-theme="dark"] :is(#incomeList,#fixedList,#invoiceList,#paidInvoicesLis
   line-height: 1.15;
   font-variant-numeric: tabular-nums;
 }
-#invoiceList .invoice-date-month {
+#invoiceList .entry-due-date {
+  flex: 0 0 32px;
+  margin-inline-end: 8px;
+}
+#invoiceList .invoice-overdue { color: var(--expense); }
+.entry-due-date-sub {
   font-size: 9px;
   text-transform: uppercase;
 }
@@ -8300,10 +8303,15 @@ html[data-theme="dark"] :is(#incomeList,#fixedList,#invoiceList,#paidInvoicesLis
 }
 #vcList .vc-card-top {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, max-content);
+  grid-template-columns: 32px minmax(0, 1fr) minmax(0, max-content);
   align-items: baseline;
   gap: 3px 8px;
   margin: 0;
+}
+#vcList .entry-due-date {
+  grid-row: 1 / span 2;
+  align-self: center;
+  font-size: 12px;
 }
 #vcList .vc-name {
   font-size: 15px;
@@ -8324,20 +8332,18 @@ html[data-theme="dark"] :is(#incomeList,#fixedList,#invoiceList,#paidInvoicesLis
 #vcList .vc-summary-invoice strong { color: var(--ink); font-weight: 700; }
 #vcList .vc-monthly,
 #vcList .vc-summary-invoice { text-align: right; }
-#vcList .vc-summary-due,
 #vcList .vc-summary-invoice {
+  grid-column: 2 / -1;
   min-width: 0;
   color: var(--ink-soft);
   font-size: 12px;
   line-height: 1.25;
-}
-#vcList .vc-summary-invoice {
   max-width: min(47vw, 210px);
   justify-self: end;
   overflow-wrap: anywhere;
 }
 #vcList .vc-card:not(.expanded) > .vc-detail-row,
-#vcList .vc-card.expanded :is(.vc-summary-due, .vc-summary-invoice) {
+#vcList .vc-card.expanded .vc-summary-invoice {
   display: none;
 }
 #vcList .vc-card.expanded > .vc-card-top { margin-bottom: 8px; }
