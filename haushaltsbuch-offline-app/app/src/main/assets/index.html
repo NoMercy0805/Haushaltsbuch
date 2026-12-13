@@ -3477,7 +3477,10 @@ var nativeStorage = {
           var d = parseISO(t.date);
           var dateLabel = String(d.getDate()).padStart(2,'0')+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+d.getFullYear();
           html2 += '<div class="compact-list-row" data-id="'+t.id+'">'+
-                     '<span class="compact-name-wrap"><span class="compact-name">'+escapeHtml(t.label)+'</span><span class="compact-sub">'+dateLabel+'</span></span>'+
+                     '<time class="entry-due-date" datetime="'+escapeHtml(t.date)+'" title="'+dateLabel+'">'+
+                       '<span>'+String(d.getDate()).padStart(2,'0')+'</span><span class="entry-due-date-sub">'+MONTH_NAMES[d.getMonth()].slice(0,3)+'</span>'+
+                     '</time>'+
+                     '<span class="compact-name-wrap"><span class="compact-name">'+escapeHtml(t.label)+'</span></span>'+
                      '<span class="compact-amount" style="color:'+(t.amount>=0?'var(--savings)':'var(--expense)')+';">'+(t.amount>=0?'+':'')+fmtEUR(t.amount)+'</span>'+
                      '<span class="compact-actions">'+
                        '<span class="action-icon-btn-wrap"><button class="action-icon-btn neutral" data-action="edit-tx" data-tx-type="'+t.type+'" data-id="'+t.id+'" aria-label="Bearbeiten" title="Bearbeiten"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></button><span class="action-icon-btn-label">Bearbeiten</span></span>'+
@@ -8245,7 +8248,8 @@ html[data-theme="dark"] :is(#incomeList,#fixedList,#invoiceList,#paidInvoicesLis
   line-height: 1.15;
   font-variant-numeric: tabular-nums;
 }
-#invoiceList .entry-due-date {
+#invoiceList .entry-due-date,
+#potTransactions .entry-due-date {
   flex: 0 0 32px;
   margin-inline-end: 8px;
 }
@@ -8356,13 +8360,13 @@ html[data-theme="dark"] :is(#incomeList,#fixedList,#invoiceList,#paidInvoicesLis
   overflow: visible;
 }
 #potTransactions .compact-list-row {
-  align-items: flex-start;
+  align-items: center;
   border: 0;
   box-shadow: none;
   cursor: pointer;
 }
 #potTransactions .compact-name { font-weight: 800; }
-#potTransactions .compact-sub { display: block; }
+#potTransactions .entry-due-date { color: var(--ink); }
 #potTransactions .compact-actions > .action-icon-btn-wrap { flex: 1 1 0; }
 #potTransactions .compact-actions > .action-icon-btn-wrap > .action-icon-btn { flex-grow: 1; }
 #invoiceList .compact-actions,
