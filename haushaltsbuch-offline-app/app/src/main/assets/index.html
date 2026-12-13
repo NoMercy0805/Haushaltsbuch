@@ -3585,40 +3585,24 @@ var nativeStorage = {
 
   /* ---------- Kredite ---------- */
   function formatRemainingTerm(loan){
-    if(loan.remainingBalance <= 0) return 'Abbezahlt';
-
-    // Falls eine Gesamtlaufzeit (laut Vertrag) hinterlegt ist: davon die Anzahl
-    // bereits erfasster Raten abziehen. Das zaehlt automatisch runter, sobald
-    // eine neue Rate gebucht wird - anders als eine reine Kalender-Rechnung.
-    if(loan.totalTermMonths){
-      var paymentsMade = state.loanPayments.filter(function(p){
-        return p.loanId === loan.id && p.type === 'payment';
-      }).length;
-      var remaining = Math.max(0, loan.totalTermMonths - paymentsMade);
-      if(remaining === 0) return 'Letzte Rate fällig';
-      var y2 = Math.floor(remaining / 12);
-      var m2 = remaining % 12;
-      if(y2 === 0) return m2 + (m2 === 1 ? ' Monat' : ' Monate');
-      var yStr2 = y2 + (y2 === 1 ? ' Jahr' : ' Jahre');
-      if(m2 === 0) return yStr2;
-      return yStr2 + ', ' + m2 + (m2 === 1 ? ' Monat' : ' Monate');
-    }
+    var balance = loan.remainingBalance;
+    if(balance <= 0) return 'Abbezahlt';
 
     var monthlyPayment = loan.monthlyPayment;
-    if(!monthlyPayment || monthlyPayment <= 0) return '–';
-    // Sondertilgungen (Betraege ueber der regulaeren Rate) werden fuer die
-    // ANZEIGE erst beruecksichtigt, sobald sie zusammen mindestens eine volle
-    // Rate ergeben - sonst wuerde die Restlaufzeit bei jeder kleinen
-    // Sondertilgung "wackeln". Die tatsaechliche Restschuld (loan.remainingBalance)
-    // bleibt davon unberuehrt und ist immer exakt.
-    var extraSum = state.loanPayments.filter(function(p){
-      return p.loanId === loan.id && p.type === 'payment';
-    }).reduce(function(s,p){ return s + Math.max(0, p.amount - monthlyPayment); }, 0);
-    var unconfirmedExtra = extraSum % monthlyPayment;
-    var displayBalance = loan.remainingBalance + unconfirmedExtra;
-    // Kleine Toleranz (0.01 Cent) gegen Kommazahlen-Rundungsfehler, damit z.B.
-    // exakt 12 Monate nicht durch einen winzigen Rest auf 13 aufgerundet werden.
-    var months = Math.max(0, Math.ceil((displayBalance / monthlyPayment) - 0.0001));
+    if(!(monthlyPayment > 0) || !Number.isFinite(monthlyPayment) || !Number.isFinite(balance)) return '–';
+
+    // Die Restschuld enthält bereits alle gebuchten Raten und Sondertilgungen.
+    // Die Vertragslaufzeit und die Anzahl der Buchungen bestimmen diese Prognose nicht.
+    var months = Math.ceil(Math.round(balance * 100) / Math.round(monthlyPayment * 100));
+    var monthlyRate = loan.monthlyRate;
+    if(monthlyRate > 0 && Number.isFinite(monthlyRate)){
+      var interestShare = balance * monthlyRate / monthlyPayment;
+      if(interestShare >= 1 || roundCents(balance * monthlyRate) >= monthlyPayment) return 'Mit aktueller Rate nicht tilgbar';
+      // Annuitätenformel für eine konstante Rate, inklusive Schlussrate.
+      months = Math.ceil(-Math.log1p(-interestShare) / Math.log1p(monthlyRate) - 1e-9);
+    }
+    if(!Number.isFinite(months)) return '–';
+    months = Math.max(1, months);
     var years = Math.floor(months / 12);
     var restMonths = months % 12;
     if(years === 0) return restMonths + (restMonths === 1 ? ' Monat' : ' Monate');
