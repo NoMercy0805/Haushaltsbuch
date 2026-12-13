@@ -8314,6 +8314,8 @@ html[data-theme="dark"] :is(#incomeList,#fixedList,#invoiceList,#paidInvoicesLis
   font-size: 12px;
 }
 #vcList .vc-name {
+  grid-area: 1 / 2 / span 2;
+  align-self: center;
   font-size: 15px;
   overflow-wrap: anywhere;
 }
@@ -8333,7 +8335,7 @@ html[data-theme="dark"] :is(#incomeList,#fixedList,#invoiceList,#paidInvoicesLis
 #vcList .vc-monthly,
 #vcList .vc-summary-invoice { text-align: right; }
 #vcList .vc-summary-invoice {
-  grid-column: 2 / -1;
+  grid-area: 2 / 3;
   min-width: 0;
   color: var(--ink-soft);
   font-size: 12px;
