@@ -8239,8 +8239,7 @@ html[data-theme="dark"] :is(#incomeList,#fixedList,#invoiceList,#paidInvoicesLis
 #vcList .vc-card { padding-inline-start: 16px; }
 .entry-status-clear { --entry-accent: var(--savings); }
 .entry-status-due { --entry-accent: var(--expense); }
-#tilgungList > .tilgung-current-month { --entry-accent: var(--primary); }
-:is(.entry-status-clear, .entry-status-due, #tilgungList > .tilgung-current-month)::before {
+:is(.entry-status-clear, .entry-status-due)::before {
   content: "";
   position: absolute;
   inset-block: 9px;
