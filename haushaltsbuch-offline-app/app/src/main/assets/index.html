@@ -188,12 +188,14 @@
     box-sizing:border-box;
     width:var(--add-button-width);height:var(--floating-add-height);border-radius:16px / 12px;
     padding:0;
-    background:#e2e4e8;color:var(--ink);border:2px solid #73777f;
+    background:#e4e4e4;color:#1a1a1a;border:2px solid #777;
+    -webkit-tap-highlight-color:transparent;
+    --app-tap-light-rgb:0,0,0;
     display:flex;align-items:center;justify-content:center;
     cursor:pointer;z-index:200;
     transition:opacity .2s ease, transform .2s ease;
   }
-  html[data-theme="dark"] .fab-add{background:#383b41;border-color:#9599a2;}
+  html[data-theme="dark"] .fab-add{background:#3c3c3c;color:#f2f2f2;border-color:#999;}
   .fab-add:active{transform:scale(0.94);}
   .fab-add.fab-hidden{opacity:0;transform:translateY(16px) scale(0.94);pointer-events:none;}
   .fab-tab-hidden{display:none !important;}
@@ -1114,8 +1116,8 @@
   .app-tap-feedback{animation:appTapLight .36s ease-out!important;}
   html[data-theme="dark"] .app-tap-feedback{animation-name:appTapDark!important;}
   @keyframes appTapLight{
-    0%{filter:brightness(.79);box-shadow:inset 0 0 0 999px rgba(35,65,104,.18);}
-    55%{filter:brightness(.91);box-shadow:inset 0 0 0 999px rgba(35,65,104,.08);}
+    0%{filter:brightness(.79);box-shadow:inset 0 0 0 999px rgba(var(--app-tap-light-rgb,35,65,104),.18);}
+    55%{filter:brightness(.91);box-shadow:inset 0 0 0 999px rgba(var(--app-tap-light-rgb,35,65,104),.08);}
     100%{filter:brightness(1);box-shadow:inset 0 0 0 999px transparent;}
   }
   @keyframes appTapDark{
