@@ -54,6 +54,9 @@
     --hero-purple-text:#5B2E82;
     --hero-purple-sub:#7A4AA0;
     --radius:14px;
+    --add-button-width:clamp(68px,24vw,96px);
+    --add-button-height:48px;
+    --add-button-bottom:calc(var(--tabs-height, 68px + env(safe-area-inset-bottom, 0px)) + 10px);
     --serif: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
     --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
     --mono: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
@@ -177,9 +180,11 @@
   .settings-icon-btn{background:var(--surface);border:none;border-radius:50%;width:38px;height:38px;flex-shrink:0;display:flex;align-items:center;justify-content:center;color:var(--ink-soft);cursor:pointer;box-shadow:none;position:relative;z-index:1;}
   .fab-add{
     position:fixed;
-    right:20px;
-    bottom:calc(env(safe-area-inset-bottom, 0px) + 90px + var(--beta-bar-extra, 0px));
-    width:60px;height:60px;border-radius:50%;
+    left:0;right:0;
+    margin:0 auto;
+    bottom:var(--add-button-bottom);
+    box-sizing:border-box;
+    width:var(--add-button-width);height:var(--add-button-height);border-radius:16px / 12px;
     background:var(--primary-a);color:#fff;border:none;
     display:flex;align-items:center;justify-content:center;
     box-shadow:0 4px 14px rgba(0,0,0,0.25),0 2px 6px rgba(0,0,0,0.15);
@@ -193,7 +198,7 @@
   .fab-add.fab-open svg{transform:rotate(45deg);}
   .fab-backdrop{position:fixed;inset:0;background:rgba(0,0,0,0);z-index:190;pointer-events:none;transition:background .2s ease;}
   .fab-backdrop.fab-open{background:rgba(0,0,0,0.4);pointer-events:auto;}
-  .fab-speed-dial{position:fixed;right:20px;bottom:calc(env(safe-area-inset-bottom, 0px) + 166px + var(--beta-bar-extra, 0px));z-index:195;display:flex;flex-direction:column-reverse;align-items:flex-end;gap:14px;pointer-events:none;}
+  .fab-speed-dial{position:fixed;left:0;right:0;bottom:calc(var(--add-button-bottom) + var(--add-button-height) + 12px);z-index:195;display:flex;flex-direction:column-reverse;align-items:center;gap:14px;pointer-events:none;}
   .fab-option{display:flex;align-items:center;gap:10px;opacity:0;transform:translateY(10px) scale(0.9);transition:opacity .18s ease, transform .18s var(--ios-ease);pointer-events:none;}
   .fab-speed-dial.fab-open .fab-option{opacity:1;transform:translateY(0) scale(1);pointer-events:auto;}
   .fab-option-label{background:var(--surface);color:var(--ink);font-family:var(--serif);font-size:13px;font-weight:700;padding:8px 13px;border-radius:12px;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,0.15);}
@@ -222,6 +227,9 @@
   nav.tabs button.active svg{stroke-width:2.6;}
 
   main{flex:1;padding:0 0 110px;}
+  #mainUI:has(#addEntryFab:not(.beta-integrated-hidden):not(.fab-tab-hidden)) main{
+    padding-bottom:max(110px,calc(var(--add-button-bottom) + var(--add-button-height) + 10px));
+  }
   .tab-panel{display:none;}
   .tab-panel.active{display:block;}
   /* Einheitliche volle Breite in allen Tabs und Unteransichten. */
@@ -1143,7 +1151,7 @@
     min-width:0;
   }
 
-  /* Neutrales Glas statt blauem Schimmer im runden FAB.
+  /* Neutrales Glas für das frei schwebende Plus.
      Entsaettigter Blur verhindert Farbuebernahme vom Inhalt dahinter. */
   #addEntryFab.fab-add{
     background:linear-gradient(150deg,rgba(243,243,243,.77),rgba(190,190,190,.66))!important;
@@ -1173,8 +1181,8 @@
   #betaBalanceBar .beta-balance-side .beta-balance-label{font-size:clamp(10px,2.7vw,12px)!important;white-space:normal!important;line-height:1.15;opacity:.95;}
   #betaBalanceAdd{
     box-sizing:border-box;
-    flex:0 0 clamp(68px,24vw,96px);
-    height:48px;
+    flex:0 0 var(--add-button-width);
+    height:var(--add-button-height);
     align-self:center;
     margin:0;
     padding:4px 0;
@@ -1183,7 +1191,7 @@
     background-color:var(--balance-add-bg);
     background-clip:content-box;
   }
-  @media(max-width:380px){#betaBalanceBar{padding:9px 6px!important;}#betaBalanceAdd{height:46px;}}
+  @media(max-width:380px){:root{--add-button-height:46px;}#betaBalanceBar{padding:9px 6px!important;}}
   /* Nur die rote Flaeche kompakter: Groessen von Plus, Linien und Text bleiben unveraendert. */
   #betaBalanceBar{min-height:0!important;padding-top:0!important;padding-bottom:0!important;}
 
@@ -1541,7 +1549,7 @@
       </div>
     </div>
     <button id="addEntryFab" class="fab-add" aria-label="Hinzufügen">
-      <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      <svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M4 12h16"/></svg>
     </button>
   </div>
 
@@ -4626,17 +4634,7 @@ var nativeStorage = {
   function positionBetaBalanceBar(){
     var bar = document.getElementById('betaBalanceBar');
     var navEl = document.querySelector('nav.tabs');
-    var fab = document.getElementById('addEntryFab');
-    var speedDial = document.getElementById('fabSpeedDial');
-    if(bar && navEl){
-      bar.style.bottom = navEl.offsetHeight + 'px';
-      // Das Plus ist im Kontostand direkt in die Saldo-Leiste integriert.
-      if(fab){ fab.style.removeProperty('bottom'); fab.style.removeProperty('--beta-bar-extra'); }
-      if(speedDial){
-        speedDial.style.bottom = (navEl.offsetHeight + bar.offsetHeight + 12) + 'px';
-        speedDial.style.removeProperty('--beta-bar-extra');
-      }
-    }
+    if(bar && navEl) bar.style.bottom = navEl.offsetHeight + 'px';
   }
 
 
@@ -4695,11 +4693,6 @@ var nativeStorage = {
       } else if(!betaWasActive){
         window.scrollTo({top:betaTabScrollY, behavior:'instant'});
       }
-    } else {
-      var fabEl = document.getElementById('addEntryFab');
-      var dialEl = document.getElementById('fabSpeedDial');
-      if(fabEl){ fabEl.style.removeProperty('--beta-bar-extra'); fabEl.style.removeProperty('bottom'); }
-      if(dialEl){ dialEl.style.removeProperty('--beta-bar-extra'); dialEl.style.removeProperty('bottom'); }
     }
     var effectiveTabName = tabName;
     if(tabName === 'kredite') effectiveTabName = activeKreditSubView;
@@ -4852,6 +4845,13 @@ var nativeStorage = {
     var fab = document.getElementById('addEntryFab');
     var speedDial = document.getElementById('fabSpeedDial');
     var backdrop = document.getElementById('fabBackdrop');
+    var nav = document.querySelector('nav.tabs');
+    function updateTabsHeight(){
+      document.documentElement.style.setProperty('--tabs-height', nav.offsetHeight + 'px');
+    }
+    updateTabsHeight();
+    if(typeof ResizeObserver !== 'undefined') new ResizeObserver(updateTabsHeight).observe(nav);
+    else window.addEventListener('resize', updateTabsHeight);
 
     var formOverlayIds = [
       'addInvoiceOverlay','addIncomeOverlay','addFixedOverlay','addContribOverlay',
@@ -8019,7 +8019,7 @@ if('serviceWorker' in navigator){
   (function(){
     var fab = document.querySelector('.fab-add');
     if(!fab) return;
-    // Bei jedem App-Start beginnt der Plus-Kreis sichtbar, auch wenn WebView eine alte Scrollposition wiederherstellt.
+    // Bei jedem App-Start beginnt der Plus-Button sichtbar, auch wenn WebView eine alte Scrollposition wiederherstellt.
     fab.classList.remove('fab-hidden');
     var lastScrollY = window.scrollY;
     var hasUserScrolled = false;
