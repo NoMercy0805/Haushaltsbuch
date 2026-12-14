@@ -928,7 +928,6 @@
   #invoiceSummary{--cc-detail-icon:#b36de7;}
   #vcSummary{--cc-detail-icon:#e6577d;}
   #potSummary{--cc-detail-icon:#32b983;}
-  #tilgungSummary{--cc-detail-icon:var(--primary);}
   html[data-theme="dark"] #invoiceSummary{--cc-detail-icon:#dc9dff;}
   html[data-theme="dark"] #vcSummary{--cc-detail-icon:#ff91ae;}
   /* Card Clean visual reference: saturated circular icons, corner splash and illustrated detail tiles. */
@@ -951,8 +950,7 @@
   #invoiceSummary{--cc-bg:linear-gradient(120deg,#f5e6ff,#eed9fc)!important;--cc-splash:linear-gradient(140deg,#e6c1ff,#c88af4);--cc-icon-gradient:linear-gradient(135deg,#ce90f9,#9144d8);--cc-detail:rgba(218,174,247,.25);--cc-detail-icon:#a65adf;}
   #vcSummary{--cc-bg:linear-gradient(120deg,#fff0f3,#ffdbe5)!important;--cc-splash:linear-gradient(140deg,#ffb5ca,#ff7799);--cc-icon-gradient:linear-gradient(135deg,#ff8eaa,#f03661);--cc-detail:rgba(250,154,183,.20);--cc-detail-icon:#e54f78;}
   #potSummary{--cc-bg:linear-gradient(120deg,#e9fff5,#d6f7e6)!important;--cc-splash:linear-gradient(140deg,#b6f5d9,#71dba8);--cc-icon-gradient:linear-gradient(135deg,#83e6ba,#12a86b);--cc-detail:rgba(102,205,157,.17);}
-  #tilgungSummary{--cc-bg:linear-gradient(120deg,#f0f0f0,#dedede)!important;--cc-splash:linear-gradient(140deg,#d7d7d7,#b6b6b6);--cc-icon-gradient:linear-gradient(135deg,#858585,#505050);--cc-detail:rgba(165,165,165,.17);}
-  #loanSummary.hero-card{background:var(--cc-bg);--cc-bg:linear-gradient(120deg,#fff1ed,#ffdbd2)!important;--cc-splash:linear-gradient(140deg,#ffc5b6,#f37d67);--cc-icon-gradient:linear-gradient(135deg,#d24c39,#a92c20);--cc-detail:rgba(221,91,67,.14);--cc-detail-icon:#a93626;--cc-label:#792c21;}
+  #loanSummary,#tilgungSummary{--cc-splash:linear-gradient(140deg,#ffc5b6,#f37d67);--cc-icon-gradient:linear-gradient(135deg,#d24c39,#a92c20);--cc-detail:rgba(221,91,67,.14);--cc-detail-icon:#a93626;}
   #fixedSummary.hero-card{--cc-bg:transparent!important;background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;}
   #fixedSummary::before,#fixedSummary::after{display:none!important;}
   #fixedSummary .combined-bookings-hero>div{position:relative!important;overflow:hidden!important;isolation:isolate!important;min-height:0!important;border-radius:20px!important;padding:14px 11px!important;box-shadow:0 5px 16px rgba(0,0,0,.13)!important;}
@@ -970,8 +968,7 @@
   html[data-theme="dark"] #invoiceSummary{--cc-bg:linear-gradient(120deg,#392255,#281a43)!important;--cc-splash:linear-gradient(140deg,#9046ce,#55267f);--cc-detail:rgba(161,96,213,.18);}
   html[data-theme="dark"] #vcSummary{--cc-bg:linear-gradient(120deg,#532539,#361e32)!important;--cc-splash:linear-gradient(140deg,#e74470,#902a4f);--cc-detail:rgba(226,81,121,.17);}
   html[data-theme="dark"] #potSummary{--cc-bg:linear-gradient(120deg,#104b38,#123329)!important;--cc-splash:linear-gradient(140deg,#1ebf77,#126a50);--cc-detail:rgba(36,169,105,.19);}
-  html[data-theme="dark"] #tilgungSummary{--cc-bg:linear-gradient(120deg,#444444,#2c2c2c)!important;--cc-splash:linear-gradient(140deg,#6b6b6b,#4d4d4d);--cc-detail:rgba(136,136,136,.20);}
-  html[data-theme="dark"] #loanSummary{--cc-bg:linear-gradient(120deg,#542a27,#361c1b)!important;--cc-splash:linear-gradient(140deg,#a84032,#652922);--cc-detail:rgba(220,98,79,.16);--cc-detail-icon:#ffa493;--cc-label:#ffd2c9;}
+  html[data-theme="dark"] #loanSummary,html[data-theme="dark"] #tilgungSummary{--cc-splash:linear-gradient(140deg,#a84032,#652922);--cc-detail:rgba(220,98,79,.16);--cc-detail-icon:#ffa493;}
   html[data-theme="dark"] #fixedSummary .combined-bookings-hero>div:first-child{background:linear-gradient(130deg,#075039,#07352d)!important;--cc-splash:linear-gradient(140deg,#139c63,#0a6949);}
   html[data-theme="dark"] #fixedSummary .combined-bookings-hero>div:last-child{background:linear-gradient(130deg,#454545,#2c2c2c)!important;--cc-splash:linear-gradient(140deg,#6b6b6b,#4e4e4e);}
   html[data-theme="dark"] #fixedSummary .combined-bookings-hero .hero-card-label,html[data-theme="dark"] #fixedSummary .combined-bookings-hero .hero-card-value,html[data-theme="dark"] #fixedSummary .combined-bookings-hero .cc-hero-mini .hero-card-sub-value{color:#fff!important;}
@@ -995,8 +992,7 @@
   #vcSummary{--cc-glow:rgba(255,113,154,.16);}
   #invoiceSummary{--cc-glow:rgba(186,111,245,.18);}
   #potSummary{--cc-glow:rgba(67,212,145,.13);}
-  #tilgungSummary{--cc-glow:rgba(168,168,168,.15);}
-  #loanSummary{--cc-glow:rgba(233,104,82,.16);}
+  #loanSummary,#tilgungSummary{--cc-glow:rgba(233,104,82,.16);}
   html[data-theme="dark"] .hero-card:not(#fixedSummary)::before{opacity:.58!important;}
   #fixedSummary .combined-bookings-hero>div::before{
     top:-48px!important;right:-37px!important;width:120px!important;height:112px!important;
