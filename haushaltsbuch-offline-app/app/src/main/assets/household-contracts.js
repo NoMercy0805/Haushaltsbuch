@@ -152,7 +152,7 @@
         (first ? '<div class="contract-hero-name">'+esc(first.row.name)+'</div>' : '')+
         '<div class="hero-card-sub-row">'+
           '<div><div class="hero-card-sub-label">Danach</div><div class="hero-card-sub-value">'+
-            (second ? esc(second.row.name)+' · '+fmtDate(second.deadline) : '–')+'</div></div>'+
+            (second ? fmtDate(second.deadline)+'<span class="contract-hero-name">'+esc(second.row.name)+'</span>' : '–')+'</div></div>'+
           '<div><div class="hero-card-sub-label">Aktive Verträge</div><div class="hero-card-sub-value">'+
             contracts().filter(function(row){ return row.status === 'aktiv'; }).length+'</div></div>'+
         '</div>';

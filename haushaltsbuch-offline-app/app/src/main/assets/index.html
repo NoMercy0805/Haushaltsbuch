@@ -4186,6 +4186,10 @@ var nativeStorage = {
       heading.appendChild(text);
       text.appendChild(label);
       text.appendChild(value);
+      if(card.id === 'contractSummary'){
+        var name = card.querySelector('.contract-hero-name');
+        if(name) text.appendChild(name);
+      }
       var progress=card.querySelector('.loan-summary-progress');
       if(progress) heading.appendChild(progress);
     });
@@ -8377,7 +8381,26 @@ html[data-theme="dark"] :is(#incomeList,#fixedList,#invoiceList,#paidInvoicesLis
 }
 #vertraegeSubView .hero-sticky-wrap { padding-inline:5px; }
 #contractSummary { border-width:0 !important; }
-.contract-hero-name { margin:-7px 0 10px; font-size:13px; color:var(--hero-neutral-text); overflow-wrap:anywhere; }
+#contractSummary.hero-card .hero-card-sub-row > div {
+  display:grid!important;
+  grid-template-rows:28px auto!important;
+  align-content:start;
+}
+#contractSummary .cc-detail-icon { grid-row:1!important; }
+#contractSummary .hero-card-sub-row .hero-card-sub-value {
+  grid-column:1 / -1!important;
+  grid-row:2!important;
+  min-width:0;
+}
+.contract-hero-name {
+  display:block;
+  margin-top:4px;
+  color:var(--ink-soft);
+  font-size:13px;
+  font-weight:500;
+  overflow-wrap:anywhere;
+}
+#contractSummary .hero-card-sub-value .contract-hero-name { font-size:11px; }
 #contractList { padding-inline:11px; }
 #contractList .contract-entry {
   position:relative;
