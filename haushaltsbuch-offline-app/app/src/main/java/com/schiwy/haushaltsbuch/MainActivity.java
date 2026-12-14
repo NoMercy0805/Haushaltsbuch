@@ -52,9 +52,7 @@ public class MainActivity extends FragmentActivity {
         "  }, true);" +
         "})();";
 
-    // Der Plus-Kreis bleibt dauerhaft sichtbar und wird nur am Hintergrund
-    // transparenter. Dafuer reicht eine statische CSS-Ueberschreibung; kein
-    // MutationObserver oder permanentes Eingreifen in die Klassenlogik noetig.
+    // Das Plus bleibt beim Scrollen sichtbar. Farben und Form kommen aus dem App-CSS.
     private static final String FAB_SCROLL_GUARD_JS =
         "(function(){" +
         "  if(window.__androidFabPermanentInstalled) return;" +
@@ -63,9 +61,8 @@ public class MainActivity extends FragmentActivity {
         "  if(!fab) return;" +
         "  var style = document.createElement('style');" +
         "  style.id = 'androidFabPermanentStyle';" +
-        "  style.textContent = '#addEntryFab{background:rgba(18,104,255,0.52)!important;opacity:1!important;transform:none!important;pointer-events:auto!important;}' +" +
-        "    '#addEntryFab.fab-hidden{opacity:1!important;transform:none!important;pointer-events:auto!important;}' +" +
-        "    'html[data-theme=\"dark\"] #addEntryFab{background:rgba(91,156,255,0.52)!important;}';" +
+        "  style.textContent = '#addEntryFab{opacity:1!important;transform:none!important;pointer-events:auto!important;}' +" +
+        "    '#addEntryFab.fab-hidden{opacity:1!important;transform:none!important;pointer-events:auto!important;}';" +
         "  document.head.appendChild(style);" +
         "  fab.classList.remove('fab-hidden');" +
         "})();";
