@@ -54,6 +54,10 @@
     --hero-purple-text:#5B2E82;
     --hero-purple-sub:#7A4AA0;
     --radius:14px;
+    --neutral-control-bg:#e4e4e4;
+    --neutral-control-text:#1a1a1a;
+    --neutral-control-ring:#777;
+    --neutral-control-pressed:#c0c0c0;
     --add-button-width:clamp(68px,24vw,96px);
     --add-button-height:48px;
     --balance-add-inset:4px;
@@ -64,6 +68,10 @@
     --mono: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   }
   html[data-theme="dark"]{
+    --neutral-control-bg:#3c3c3c;
+    --neutral-control-text:#f2f2f2;
+    --neutral-control-ring:#999;
+    --neutral-control-pressed:#555;
     --paper:#0F1013;
     --surface:rgba(28,29,34,0.72);
     --surface-2:rgba(36,37,43,0.82);
@@ -188,14 +196,13 @@
     box-sizing:border-box;
     width:var(--add-button-width);height:var(--floating-add-height);border-radius:16px / 12px;
     padding:0;
-    background:#e4e4e4;color:#1a1a1a;border:2px solid #777;
+    background:var(--neutral-control-bg);color:var(--neutral-control-text);border:2px solid var(--neutral-control-ring);
     -webkit-tap-highlight-color:transparent;
     --app-tap-light-rgb:0,0,0;
     display:flex;align-items:center;justify-content:center;
     cursor:pointer;z-index:200;
     transition:opacity .2s ease, transform .2s ease;
   }
-  html[data-theme="dark"] .fab-add{background:#3c3c3c;color:#f2f2f2;border-color:#999;}
   .fab-add:active{transform:scale(0.94);}
   .fab-add.fab-hidden{opacity:0;transform:translateY(16px) scale(0.94);pointer-events:none;}
   .fab-tab-hidden{display:none !important;}
@@ -219,7 +226,13 @@
   .stat-value.expense-color{color:var(--expense);}
   .stat-value.rest-color{color:var(--primary);}
 
-  nav.tabs{display:flex;background:var(--surface);border-radius:26px;border-bottom:none;overflow-x:auto;padding:6px;gap:2px;
+  nav.tabs{
+    --selection-bg:var(--neutral-control-bg);
+    --selection-text:var(--neutral-control-text);
+    --selection-ring:var(--neutral-control-ring);
+    --app-tap-light-rgb:0,0,0;
+    -webkit-tap-highlight-color:transparent;
+    display:flex;background:var(--surface);border-radius:26px;border-bottom:none;overflow-x:auto;padding:6px;gap:2px;
     position:fixed;left:0;right:0;bottom:0;padding-bottom:calc(6px + env(safe-area-inset-bottom, 0px));
     width:100%;padding-left:calc(6px + env(safe-area-inset-left, 0px));padding-right:calc(6px + env(safe-area-inset-right, 0px));z-index:60;
     transition:transform .2s ease, opacity .2s ease;
@@ -762,6 +775,8 @@
     outline-offset:2px;
   }
 
+  nav.tabs button:focus-visible{outline-color:var(--neutral-control-ring);}
+
   /* Shared Card Clean component for ALL existing hero cards. */
   .hero-card:not(#fixedSummary){padding:14px!important;border-radius:19px!important;}
   .hero-card:not(#fixedSummary) .cc-hero-heading{
@@ -1096,11 +1111,11 @@
   #betaBalanceAdd.is-open svg{transform:rotate(45deg);}
   /* Dezentes Tipp-Feedback fuer das Plus im Kontostand-Balken. */
   #betaBalanceAdd{position:relative;overflow:hidden;-webkit-tap-highlight-color:transparent;transition:background-color .15s ease;}
-  #betaBalanceAdd:active{background-color:rgba(136,179,244,.28);}
+  #betaBalanceAdd:active{background-color:var(--neutral-control-pressed);}
   #betaBalanceAdd.tap-feedback{animation:betaBalanceAddTap .3s ease-out;}
   #betaBalanceAdd.tap-feedback svg{animation:betaBalancePlusTap .3s ease-out;}
   @keyframes betaBalanceAddTap{
-    0%{background-color:rgba(136,179,244,.38);}
+    0%{background-color:var(--neutral-control-pressed);}
     100%{background-color:var(--balance-add-bg);}
   }
   @keyframes betaBalancePlusTap{
@@ -1255,31 +1270,27 @@
   }
   #betaBalanceBar .beta-balance-label{color:var(--ink)!important;}
   #betaBalanceAdd{
-    --balance-add-bg:#D4E5FC;
-    color:var(--selection-text);
+    --balance-add-bg:var(--neutral-control-bg);
+    color:var(--neutral-control-text);
   }
   #betaBalanceAdd::after{
     content:"";
     position:absolute;
     top:var(--balance-add-inset);bottom:var(--balance-add-inset);left:0;right:0;
     border-radius:16px / 12px;
-    box-shadow:inset 0 0 0 2px var(--selection-ring);
+    box-shadow:inset 0 0 0 2px var(--neutral-control-ring);
     pointer-events:none;
   }
-  html[data-theme="dark"] #betaBalanceAdd{--balance-add-bg:#273D60;}
   #betaBalanceBar .beta-balance-value.balance-negative{color:var(--expense)!important;}
   #betaBalanceBar .beta-balance-value.balance-positive{color:var(--savings)!important;}
   /* Im Hellmodus ist ein weisser Tipp-Effekt auf Glas kaum sichtbar.
      Ein dunklerer Kontrastimpuls laesst Groesse und Dunkelmodus unveraendert. */
-  html:not([data-theme="dark"]) #betaBalanceAdd:active{
-    background-color:#B8D2F6;
-  }
   html:not([data-theme="dark"]) #betaBalanceAdd.tap-feedback{
     animation:betaBalanceAddTapLight .38s ease-out;
   }
   @keyframes betaBalanceAddTapLight{
-    0%{background-color:#ACC8EF;}
-    55%{background-color:#C2D8F6;}
+    0%{background-color:var(--neutral-control-pressed);}
+    55%{background-color:#d0d0d0;}
     100%{background-color:var(--balance-add-bg);}
   }
 </style>
