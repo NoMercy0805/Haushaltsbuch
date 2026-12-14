@@ -1,5 +1,5 @@
 <resources>
-    <color name="widget_bg">#2D3037</color>
+    <color name="widget_bg">#303030</color>
     <color name="widget_plus_bg">#2ED991</color>
     <color name="widget_plus_soft">#1B3A2C</color>
     <color name="widget_minus_bg">#FF5B42</color>
@@ -8,11 +8,11 @@
     <color name="widget_balance_neg">#FF5B42</color>
     <color name="widget_label">#8E9098</color>
     <color name="widget_text">#F2F2F4</color>
-    <color name="widget_toggle_bg">#1674F8</color>
-    <color name="widget_toggle_soft">#1B2A4A</color>
+    <color name="widget_toggle_bg">#626262</color>
+    <color name="widget_toggle_soft">#3C3C3C</color>
     <color name="widget_cover_bg">@color/widget_toggle_soft</color>
     <color name="widget_cover_dots">@color/widget_label</color>
-    <color name="widget_card_border">#515763</color>
-    <color name="widget_icon_bg">#3B414C</color>
+    <color name="widget_card_border">#575757</color>
+    <color name="widget_icon_bg">#414141</color>
     <color name="widget_accent_bg">#443449</color>
 </resources>
