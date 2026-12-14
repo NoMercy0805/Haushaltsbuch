@@ -56,7 +56,9 @@
     --radius:14px;
     --add-button-width:clamp(68px,24vw,96px);
     --add-button-height:48px;
-    --add-button-bottom:calc(var(--tabs-height, 68px + env(safe-area-inset-bottom, 0px)) + 10px);
+    --balance-add-inset:4px;
+    --floating-add-height:calc(var(--add-button-height) - 2 * var(--balance-add-inset));
+    --add-button-bottom:calc(var(--tabs-height, 68px + env(safe-area-inset-bottom, 0px)) + var(--balance-add-inset) + 1px);
     --serif: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
     --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
     --mono: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
@@ -184,13 +186,14 @@
     margin:0 auto;
     bottom:var(--add-button-bottom);
     box-sizing:border-box;
-    width:var(--add-button-width);height:var(--add-button-height);border-radius:16px / 12px;
-    background:var(--primary-a);color:#fff;border:none;
+    width:var(--add-button-width);height:var(--floating-add-height);border-radius:16px / 12px;
+    padding:0;
+    background:#e2e4e8;color:var(--ink);border:2px solid #73777f;
     display:flex;align-items:center;justify-content:center;
-    box-shadow:0 4px 14px rgba(0,0,0,0.25),0 2px 6px rgba(0,0,0,0.15);
     cursor:pointer;z-index:200;
     transition:opacity .2s ease, transform .2s ease;
   }
+  html[data-theme="dark"] .fab-add{background:#383b41;border-color:#9599a2;}
   .fab-add:active{transform:scale(0.94);}
   .fab-add.fab-hidden{opacity:0;transform:translateY(16px) scale(0.94);pointer-events:none;}
   .fab-tab-hidden{display:none !important;}
@@ -198,7 +201,7 @@
   .fab-add.fab-open svg{transform:rotate(45deg);}
   .fab-backdrop{position:fixed;inset:0;background:rgba(0,0,0,0);z-index:190;pointer-events:none;transition:background .2s ease;}
   .fab-backdrop.fab-open{background:rgba(0,0,0,0.4);pointer-events:auto;}
-  .fab-speed-dial{position:fixed;left:0;right:0;bottom:calc(var(--add-button-bottom) + var(--add-button-height) + 12px);z-index:195;display:flex;flex-direction:column-reverse;align-items:center;gap:14px;pointer-events:none;}
+  .fab-speed-dial{position:fixed;left:0;right:0;bottom:calc(var(--add-button-bottom) + var(--floating-add-height) + 12px);z-index:195;display:flex;flex-direction:column-reverse;align-items:center;gap:14px;pointer-events:none;}
   .fab-option{display:flex;align-items:center;gap:10px;opacity:0;transform:translateY(10px) scale(0.9);transition:opacity .18s ease, transform .18s var(--ios-ease);pointer-events:none;}
   .fab-speed-dial.fab-open .fab-option{opacity:1;transform:translateY(0) scale(1);pointer-events:auto;}
   .fab-option-label{background:var(--surface);color:var(--ink);font-family:var(--serif);font-size:13px;font-weight:700;padding:8px 13px;border-radius:12px;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,0.15);}
@@ -228,7 +231,7 @@
 
   main{flex:1;padding:0 0 110px;}
   #mainUI:has(#addEntryFab:not(.beta-integrated-hidden):not(.fab-tab-hidden)) main{
-    padding-bottom:max(110px,calc(var(--add-button-bottom) + var(--add-button-height) + 10px));
+    padding-bottom:max(110px,calc(var(--add-button-bottom) + var(--floating-add-height) + 10px));
   }
   .tab-panel{display:none;}
   .tab-panel.active{display:block;}
@@ -1151,23 +1154,6 @@
     min-width:0;
   }
 
-  /* Neutrales Glas für das frei schwebende Plus.
-     Entsaettigter Blur verhindert Farbuebernahme vom Inhalt dahinter. */
-  #addEntryFab.fab-add{
-    background:linear-gradient(150deg,rgba(243,243,243,.77),rgba(190,190,190,.66))!important;
-    border-color:rgba(255,255,255,.68)!important;
-    color:var(--ink)!important;
-    backdrop-filter:blur(18px) saturate(0%)!important;
-    -webkit-backdrop-filter:blur(18px) saturate(0%)!important;
-    box-shadow:0 7px 22px rgba(0,0,0,.20),inset 0 1px 0 rgba(255,255,255,.64)!important;
-  }
-  html[data-theme="dark"] #addEntryFab.fab-add{
-    background:linear-gradient(150deg,rgba(105,105,105,.85),rgba(53,53,53,.86))!important;
-    border-color:rgba(255,255,255,.24)!important;
-    color:#fff!important;
-    box-shadow:0 8px 24px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.22)!important;
-  }
-
   @media(prefers-reduced-motion:reduce){
     .app-tap-feedback,html[data-theme="dark"] .app-tap-feedback{animation:none!important;}
   }
@@ -1185,7 +1171,7 @@
     height:var(--add-button-height);
     align-self:center;
     margin:0;
-    padding:4px 0;
+    padding:var(--balance-add-inset) 0;
     border:0;
     border-radius:16px;
     background-color:var(--balance-add-bg);
@@ -1195,19 +1181,7 @@
   /* Nur die rote Flaeche kompakter: Groessen von Plus, Linien und Text bleiben unveraendert. */
   #betaBalanceBar{min-height:0!important;padding-top:0!important;padding-bottom:0!important;}
 
-  /* Gemeinsame Liquid-Glass-Oberflaechen fuer die Navigation und das schwebende Plus.
-     Nur Hintergruende/Schattierungen: bestehende Breiten, Hoehen, Icon- und Textgroessen bleiben erhalten. */
-  .fab-add{
-    background:linear-gradient(145deg,rgba(255,255,255,.27),rgba(225,231,241,.12))!important;
-    border:1px solid rgba(255,255,255,.45)!important;
-    backdrop-filter:blur(18px) saturate(125%);-webkit-backdrop-filter:blur(18px) saturate(125%);
-    box-shadow:0 7px 22px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.35)!important;
-  }
-  html[data-theme="dark"] .fab-add{
-    background:linear-gradient(145deg,rgba(105,113,129,.47),rgba(52,57,68,.55))!important;
-    border-color:rgba(255,255,255,.25)!important;
-    box-shadow:0 8px 24px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.19)!important;
-  }
+  /* Liquid-Glass-Oberflaechen fuer die Unterreiter. */
   #buchungenSubNav,#variabelSubNav,#kreditSubNav{
     background:rgba(255,255,255,.19)!important;
     border:1px solid rgba(255,255,255,.44)!important;
@@ -1285,7 +1259,7 @@
   #betaBalanceAdd::after{
     content:"";
     position:absolute;
-    inset:4px 0;
+    top:var(--balance-add-inset);bottom:var(--balance-add-inset);left:0;right:0;
     border-radius:16px / 12px;
     box-shadow:inset 0 0 0 2px var(--selection-ring);
     pointer-events:none;
