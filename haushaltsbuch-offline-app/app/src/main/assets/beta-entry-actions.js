@@ -21,7 +21,6 @@
         'max-height:0;opacity:0;overflow:hidden;margin-top:0;pointer-events:none;' +
         'transition:max-height .2s ease,opacity .2s ease,margin-top .2s ease;' +
       '}' +
-      '.beta-entry-actions-v3 > .beta-reconcile-action{grid-column:1 / -1;}' +
       '.beta-entry-row[data-beta-actions-open-v3="1"] .beta-entry-actions-v3{' +
         'max-height:190px;opacity:1;margin-top:21px;pointer-events:auto;' +
       '}';
@@ -35,8 +34,6 @@
     var actions = document.createElement('span');
     actions.className = 'beta-entry-actions-v3';
     actions.inert = true;
-    var reconciled = row.dataset.reconciled === 'true';
-    var reconcileLabel = reconciled ? 'Abgleich aufheben' : 'Als abgeglichen markieren';
     actions.innerHTML =
       '<span class="action-icon-btn-wrap" data-beta-row-action-v3="edit">'+
         '<button type="button" class="action-icon-btn neutral" data-beta-row-action-v3="edit" aria-label="Bearbeiten" title="Bearbeiten">'+
@@ -47,13 +44,7 @@
         '<button type="button" class="action-icon-btn danger" data-beta-row-action-v3="delete" aria-label="Löschen" title="Löschen">'+
           '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>'+
         '</button><span class="action-icon-btn-label">Löschen</span>'+
-      '</span>'+
-      '<span class="action-icon-btn-wrap beta-reconcile-action">'+
-        '<button type="button" class="action-icon-btn '+(reconciled ? 'neutral' : 'success')+'" data-action="toggle-reconciled" aria-label="'+reconcileLabel+'">'+
-          '<span class="action-icon-btn-label">'+reconcileLabel+'</span>'+
-        '</button>'+
       '</span>';
-    actions.querySelector('[data-action="toggle-reconciled"]').dataset.id = row.dataset.id;
     row.appendChild(actions);
     return actions;
   }
@@ -82,7 +73,7 @@
     var list = document.getElementById('betaList');
     if(!list || !list.contains(row)) return;
 
-    // Der Abgleich-Button nutzt den vorhandenen Handler in index.html.
+    // Das Abgleich-Symbol nutzt den vorhandenen Handler in index.html.
     if(e.target.closest('[data-action="toggle-reconciled"]')) return;
 
     var actionTarget = e.target.closest('[data-beta-row-action-v3]');
