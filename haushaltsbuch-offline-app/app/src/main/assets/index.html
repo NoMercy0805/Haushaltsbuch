@@ -27,17 +27,17 @@
     --savings-soft:#DCF5EA;
     --gold:#FF9F0A;
     --gold-soft:#FFEFD6;
-    --selection-bg:var(--neutral-control-bg);
-    --selection-text:var(--neutral-control-text);
-    --selection-ring:var(--neutral-control-ring);
-    --primary:#555555;
+    --selection-bg:#dbe9ff;
+    --selection-text:#0d3c8c;
+    --selection-ring:#4b78b7;
+    --primary:#1268ff;
     --primary-on:#fff;
-    --primary-hover:#404040;
-    --ring-start:#4f4f4f;
-    --ring-mid:#686868;
-    --ring-end:#858585;
-    --primary-a:rgba(85,85,85,0.80);
-    --primary-soft:#e9e9e9;
+    --primary-hover:#0f56d6;
+    --ring-start:#1947ed;
+    --ring-mid:#008fe6;
+    --ring-end:#58c8bd;
+    --primary-a:rgba(18,104,255,0.80);
+    --primary-soft:#e3edff;
     --hero-neutral-grad:linear-gradient(145deg,#e7e7e7,#d3d3d3);
     --hero-neutral-text:#303030;
     --hero-neutral-sub:#565656;
@@ -78,9 +78,9 @@
     --neutral-control-ring:#999;
     --neutral-control-pressed:#555;
     --paper:#101010;
-    --surface:rgba(29,29,29,0.72);
-    --surface-2:rgba(37,37,37,0.82);
-    --surface-solid:rgba(31,31,31,0.97);
+    --surface:rgba(28,29,34,0.72);
+    --surface-2:rgba(36,37,43,0.82);
+    --surface-solid:rgba(30,31,36,0.97);
     --ink:#f2f2f2;
     --ink-soft:#ababab;
     --rule:#353535;
@@ -91,14 +91,17 @@
     --savings-soft:#1B3A2C;
     --gold:#FFB03F;
     --gold-soft:#3B2E16;
-    --primary:#c5c5c5;
+    --selection-bg:#263f65;
+    --selection-text:#c3dcff;
+    --selection-ring:#7ca6e0;
+    --primary:#5b9cff;
     --primary-on:#191919;
-    --primary-hover:#dedede;
-    --ring-start:#999;
-    --ring-mid:#bbb;
-    --ring-end:#e0e0e0;
-    --primary-a:rgba(197,197,197,0.80);
-    --primary-soft:#333333;
+    --primary-hover:#83b4ff;
+    --ring-start:#557dff;
+    --ring-mid:#4fb9ff;
+    --ring-end:#68daca;
+    --primary-a:rgba(91,156,255,0.80);
+    --primary-soft:#1b2a44;
     --hero-neutral-grad:linear-gradient(145deg,#373737,#292929);
     --hero-neutral-text:#e8e8e8;
     --hero-neutral-sub:#c7c7c7;
@@ -133,8 +136,8 @@
   .vc-card:active, .loan-card:active, .fristen-card:active, .time-card:active, .set-item:active{transform:scale(0.985);}
   input, select, textarea{scroll-margin-bottom:24px;}
   html,body{margin:0;padding:0;touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%;}
-  body{background:#c9c9c9;color:var(--ink);font-family:var(--sans);min-height:100vh;-webkit-font-smoothing:antialiased;position:relative;}
-  html[data-theme="dark"] body{background:#4b4b4b;}
+  body{background:#c4cad3;color:var(--ink);font-family:var(--sans);min-height:100vh;-webkit-font-smoothing:antialiased;position:relative;}
+  html[data-theme="dark"] body{background:#484f5a;}
   html[data-theme="dark"] input[type="date"]::-webkit-calendar-picker-indicator{filter:invert(1);}
   body::before, body::after{content:"";position:fixed;border-radius:50%;pointer-events:none;z-index:0;}
   body::before{top:-80px;left:-60px;width:280px;height:280px;background:rgba(255,255,255,0.5);filter:blur(60px);}
@@ -1036,13 +1039,13 @@
     box-shadow:0 3px 11px rgba(26,26,26,.13)!important;
   }
   #betaList .beta-day-header{
-    background:#f0f0f0!important;padding:11px 14px!important;gap:12px!important;
+    background:#ecf2fc!important;padding:11px 14px!important;gap:12px!important;
     min-height:56px!important;color:#1b1b1b!important;
   }
   #betaList .beta-day-box{
     width:34px!important;height:34px!important;border:0!important;
-    border-radius:8px!important;color:#333333!important;font-size:20px!important;
-    font-weight:800!important;background:#dedede!important;
+    border-radius:8px!important;color:#173d72!important;font-size:20px!important;
+    font-weight:800!important;background:#dbe9ff!important;
   }
   #betaList .beta-day-title{
     text-transform:none!important;letter-spacing:0!important;font-size:16px!important;
@@ -1082,10 +1085,10 @@
     background:#2c2c2c!important;border-color:#696969!important;
     box-shadow:0 3px 12px rgba(0,0,0,.22)!important;
   }
-  html[data-theme="dark"] #betaList .beta-day-header{background:#363636!important;color:#f5f5f5!important;}
+  html[data-theme="dark"] #betaList .beta-day-header{background:#27364b!important;color:#f5f5f5!important;}
   html[data-theme="dark"] #betaList .beta-entry-row{background:#2c2c2c!important;color:#f5f5f5!important;}
   html[data-theme="dark"] #betaList .beta-entry-row{border-top-color:#4c4c4c!important;}
-  html[data-theme="dark"] #betaList .beta-day-box{background:#4a4a4a!important;color:#f5f5f5!important;}
+  html[data-theme="dark"] #betaList .beta-day-box{background:#344d70!important;color:#f5f5f5!important;}
   html[data-theme="dark"] #betaList .beta-day-title,
   html[data-theme="dark"] #betaList .beta-entry-name{color:#f7f7f7!important;}
   html[data-theme="dark"] #betaList .beta-day-sub,
