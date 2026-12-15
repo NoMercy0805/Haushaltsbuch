@@ -299,6 +299,7 @@
   .beta-entry-value{display:flex;align-items:center;gap:6px;flex-shrink:0;}
   .beta-entry-amount{font-size:15px;font-weight:800;flex-shrink:0;}
   .beta-entry-status{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;}
+  .beta-entry-row > .beta-entry-actions-v3{grid-column:1 / -1;min-width:0;}
   .beta-entry-row[data-reconciled="true"] .beta-entry-status{color:var(--savings);background:var(--savings-soft);}
   .beta-entry-row[data-reconciled="false"] .beta-entry-status::before{
     content:"";width:16px;height:16px;box-sizing:border-box;border:2px solid var(--neutral-control-ring);border-radius:50%;
