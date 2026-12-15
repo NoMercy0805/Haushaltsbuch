@@ -39,6 +39,7 @@
     --primary-a:rgba(18,104,255,0.80);
     --primary-soft:#e3edff;
     --hero-neutral-grad:linear-gradient(145deg,#e7e7e7,#d3d3d3);
+    --hero-blue-grad:linear-gradient(145deg,#cfe0ff,#b8d2ff);
     --hero-neutral-text:#303030;
     --hero-neutral-sub:#565656;
     --exhaust:#737373;
@@ -103,6 +104,7 @@
     --primary-a:rgba(91,156,255,0.80);
     --primary-soft:#1b2a44;
     --hero-neutral-grad:linear-gradient(145deg,#373737,#292929);
+    --hero-blue-grad:linear-gradient(145deg,#1b2a4a,#14203a);
     --hero-neutral-text:#e8e8e8;
     --hero-neutral-sub:#c7c7c7;
     --exhaust:#a4a4a4;
@@ -334,7 +336,7 @@
   .hero-card.hero-green{background:var(--hero-green-grad);}
   .hero-card.hero-red{background:var(--hero-red-grad);}
   .hero-card.hero-purple{background:var(--hero-purple-grad);}
-  .hero-card.hero-neutral{background:var(--hero-neutral-grad);}
+  .hero-card.hero-neutral{background:var(--hero-blue-grad);}
   .hero-card.hero-exhaust{background:var(--hero-exhaust-grad);}
   .hero-card-label{font-size:13px;margin-bottom:6px;color:var(--hero-neutral-text);}
   .hero-card-value{font-size:34px;font-weight:800;letter-spacing:-0.02em;margin-bottom:14px;color:var(--ink);transform-origin:left center;transition:transform .2s ease, margin-bottom .2s ease;will-change:transform;}
@@ -968,7 +970,7 @@
   #fixedSummary .combined-bookings-hero>div{position:relative!important;overflow:hidden!important;isolation:isolate!important;min-height:0!important;border-radius:20px!important;padding:14px 11px!important;box-shadow:0 5px 16px rgba(0,0,0,.13)!important;}
   #fixedSummary .combined-bookings-hero>div::before{content:"";position:absolute;z-index:-1;top:-58px;right:-55px;width:150px;height:140px;border-radius:40% 0 55% 60%;transform:rotate(-25deg);background:var(--cc-splash)!important;}
   #fixedSummary .combined-bookings-hero>div:first-child{background:linear-gradient(130deg,#e5fff2,#d4f8e6)!important;--cc-splash:linear-gradient(140deg,#c3f9dd,#8ee9bd);--cc-icon-gradient:linear-gradient(135deg,#85e5b9,#10ae72);}
-  #fixedSummary .combined-bookings-hero>div:last-child{background:linear-gradient(130deg,#f0f0f0,#dddddd)!important;--cc-splash:linear-gradient(140deg,#c2dfff,#85b9ef);--cc-icon-gradient:linear-gradient(135deg,#3b86ce,#20538f);}
+  #fixedSummary .combined-bookings-hero>div:last-child{background:linear-gradient(130deg,#e8f5ff,#d5eaff)!important;--cc-splash:linear-gradient(140deg,#c2dfff,#85b9ef);--cc-icon-gradient:linear-gradient(135deg,#3b86ce,#20538f);}
   #fixedSummary .combined-bookings-hero .cc-hero-icon{width:44px!important;height:44px!important;border-radius:50%!important;background:var(--cc-icon-gradient)!important;color:#fff!important;box-shadow:0 4px 11px rgba(0,0,0,.12)!important;}
   #fixedSummary .combined-bookings-hero .cc-hero-icon svg{width:25px!important;height:25px!important;}
   #fixedSummary .combined-bookings-hero>div{grid-template-columns:44px minmax(0,1fr)!important;grid-template-rows:44px auto auto!important;}
@@ -982,7 +984,7 @@
   html[data-theme="dark"] #potSummary{--cc-bg:linear-gradient(120deg,#104b38,#123329)!important;--cc-splash:linear-gradient(140deg,#1ebf77,#126a50);--cc-detail:rgba(36,169,105,.19);}
   html[data-theme="dark"] #loanSummary,html[data-theme="dark"] #tilgungSummary{--cc-splash:linear-gradient(140deg,#a84032,#652922);--cc-detail:rgba(220,98,79,.16);--cc-detail-icon:#ffa493;}
   html[data-theme="dark"] #fixedSummary .combined-bookings-hero>div:first-child{background:linear-gradient(130deg,#075039,#07352d)!important;--cc-splash:linear-gradient(140deg,#139c63,#0a6949);}
-  html[data-theme="dark"] #fixedSummary .combined-bookings-hero>div:last-child{background:linear-gradient(130deg,#454545,#2c2c2c)!important;--cc-splash:linear-gradient(140deg,#356fa8,#203c64);}
+  html[data-theme="dark"] #fixedSummary .combined-bookings-hero>div:last-child{background:linear-gradient(130deg,#174171,#10294c)!important;--cc-splash:linear-gradient(140deg,#356fa8,#203c64);}
   html[data-theme="dark"] #fixedSummary .combined-bookings-hero .hero-card-label,html[data-theme="dark"] #fixedSummary .combined-bookings-hero .hero-card-value,html[data-theme="dark"] #fixedSummary .combined-bookings-hero .cc-hero-mini .hero-card-sub-value{color:#fff!important;}
   html[data-theme="dark"] #fixedSummary .combined-bookings-hero .cc-hero-mini .hero-card-sub-label{color:#dddddd!important;}
   html[data-theme="dark"] #fixedSummary .combined-bookings-hero .cc-hero-mini{background:rgba(255,255,255,.08)!important;border-color:rgba(255,255,255,.07)!important;}
