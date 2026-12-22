@@ -747,6 +747,10 @@
   .beta-title-suggestion{display:block;width:100%;text-align:left;background:none;border:none;border-top:1px solid var(--rule);padding:11px 14px;font-size:14px;font-family:var(--sans);color:var(--ink);cursor:pointer;}
   .beta-title-suggestion:first-child{border-top:none;}
   .confirm-btn-danger:hover{background:#D5361A;}
+  .confirm-btn-success{background:#00794f;color:#fff;}
+  .confirm-btn-success:hover{background:#006642;}
+  html[data-theme="dark"] .confirm-btn-success{background:var(--savings);color:#102318;}
+  html[data-theme="dark"] .confirm-btn-success:hover{background:#25c884;}
   .confirm-btn-cancel:hover{background:var(--rule);}
   .confirm-btn-primary{background:var(--primary);color:var(--primary-on);}
   .confirm-btn-primary:hover{background:var(--primary-hover);}
@@ -2680,6 +2684,9 @@ var nativeStorage = {
       msgEl.textContent = message;
       iconEl.textContent = opts.icon || '🗑️';
       okBtn.textContent = opts.confirmLabel || 'Löschen';
+      var isSuccess = opts.confirmTone === 'success';
+      okBtn.classList.toggle('confirm-btn-success', isSuccess);
+      okBtn.classList.toggle('confirm-btn-danger', !isSuccess);
       overlay.classList.add('visible');
 
       function cleanup(result){
@@ -7386,7 +7393,7 @@ var nativeStorage = {
         var toggleEntry = state.betaEntries.filter(function(x){ return x.id === toggleBtn.dataset.id; })[0];
         if(toggleEntry){
           if(!toggleEntry.reconciled){
-            if(!await confirmDialog('"'+toggleEntry.title+'" als abgeglichen markieren?', {icon:'✅', confirmLabel:'Abgleichen'})) return;
+            if(!await confirmDialog('"'+toggleEntry.title+'" als abgeglichen markieren?', {icon:'✅', confirmLabel:'Abgleichen', confirmTone:'success'})) return;
             toggleEntry.reconciled = true;
           } else {
             toggleEntry.reconciled = false;
