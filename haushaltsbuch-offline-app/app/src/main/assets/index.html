@@ -4275,6 +4275,27 @@ var nativeStorage = {
     watchCardCleanHeroes();
   }
 
+  /* Nur geänderte Beträge hervorheben, ohne Zwischenwerte anzuzeigen. */
+  function watchAmounts(root){
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    var previous = [];
+    function refresh(){
+      var values = root.querySelectorAll('.hero-card-value, .hero-card-sub-value, .beta-balance-value');
+      var next = [];
+      values.forEach(function(el, i){
+        var value = el.textContent.trim();
+        next.push(value);
+        if(!previous[i] || previous[i] === value || !value.includes('€') ||
+           reduced.matches || !el.animate || !el.getClientRects().length) return;
+        el.animate([{opacity:0.55}, {opacity:1}], {duration:280, easing:'ease-out'});
+      });
+      previous = next;
+    }
+    refresh();
+    new MutationObserver(refresh).observe(root,{childList:true, characterData:true, subtree:true});
+  }
+  document.querySelectorAll('#betaBalanceBar, .hero-card').forEach(watchAmounts);
+
   /* Hero-Karten werden auch durch einzelne Render-Funktionen neu aufgebaut.
      Die Darstellung daher nach jeder Aktualisierung erneut anwenden. */
   function watchCardCleanHeroes(){
@@ -8454,6 +8475,55 @@ html[data-theme="dark"] :is(#incomeList,#fixedList,#invoiceList,#paidInvoicesLis
 #contractList .action-icon-btn.neutral { background:rgba(120,120,120,.16); color:var(--ink); }
 #contractList .action-icon-btn.danger { background:rgba(242,75,86,.16); color:var(--expense); }
 html[data-theme="dark"] #contractList .action-icon-btn.danger { color:#ffa4a8; }
+/* Gemeinsame Abstände und Statusfarben der Buchungskarten */
+:root {
+  --ledger-blue:#ecf2fc;
+  --ledger-open:#f6f9ff;
+  --ledger-clear:#f0faf5;
+  --ledger-late:#fff2f2;
+}
+html[data-theme="dark"] {
+  --ledger-blue:#27364b;
+  --ledger-open:#292f39;
+  --ledger-clear:#26362f;
+  --ledger-late:#402c30;
+}
+#betaList { padding-inline:11px!important; }
+#betaList .beta-day-group { margin-bottom:8px!important; }
+#betaList .beta-day-header,
+:is(#incomeList,#fixedList,#autoFixedList,#invoiceList,#paidInvoicesList,#potTransactions) .compact-group-header,
+:is(#buchungenSubNav,#variabelSubNav,#kreditSubNav,#betaFilterRow) .sub-nav-btn:not(.active) {
+  background-color:var(--ledger-blue)!important;
+}
+:is(#incomeList,#fixedList,#autoFixedList,#invoiceList,#paidInvoicesList,#paidLoansList,#potTransactions) .compact-list-row,
+#vcList .vc-card, #loanList > .loan-card, #contractList .contract-entry {
+  box-sizing:border-box;
+  min-height:68px;
+  padding:11px 14px;
+  margin:0 0 8px;
+}
+#betaList .beta-entry-row {
+  box-sizing:border-box;
+  min-height:52px!important;
+}
+:is(#incomeList,#fixedList,#autoFixedList,#invoiceList,#paidInvoicesList,#potTransactions) .compact-group-header {
+  padding:8px 12px;
+  border-radius:10px;
+}
+html:root #betaList .beta-entry-row[data-reconciled="false"],
+#invoiceList .compact-list-row:not(.is-paid),
+#vcList .entry-status-due, #loanList .entry-status-due {
+  background:var(--ledger-open)!important;
+}
+html:root #betaList .beta-entry-row[data-reconciled="true"],
+#invoiceList .compact-list-row.is-paid,
+:is(#paidInvoicesList,#paidLoansList) .compact-list-row,
+#vcList .entry-status-clear, #loanList .entry-status-clear {
+  background:var(--ledger-clear)!important;
+}
+#invoiceList .compact-list-row:not(.is-paid):has(.invoice-overdue) {
+  background:var(--ledger-late)!important;
+}
 </style>
 <script>
 (function(){'use strict';
