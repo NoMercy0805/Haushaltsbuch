@@ -1305,6 +1305,48 @@
     55%{background-color:#d0d0d0;}
     100%{background-color:var(--balance-add-bg);}
   }
+
+/* Gemeinsame Gestaltung der Einstellungen und der Versionshinweise */
+:is(#settingsOverlay,[id^="settingsSubOverlay-"],#whatsNewOverlay){
+  --prefs-page:#f3f6fc;--prefs-card:white;--prefs-title:#172944;
+  --prefs-text:#546780;--prefs-line:#dce6f4;--prefs-blue:#185cce;
+  padding:16px;
+}
+html[data-theme="dark"] :is(#settingsOverlay,[id^="settingsSubOverlay-"],#whatsNewOverlay){
+  --prefs-page:#101621;--prefs-card:#1d2635;--prefs-title:#edf4ff;
+  --prefs-text:#b4c3db;--prefs-line:#34435b;--prefs-blue:#a1c6ff;
+}
+:is(#settingsOverlay,[id^="settingsSubOverlay-"],#whatsNewOverlay) > .settings-panel{
+  background:var(--prefs-page)!important;border:1px solid var(--prefs-line)!important;
+  color:var(--prefs-title);width:min(440px,100%);overflow-x:hidden;
+  padding:clamp(14px,4.7vw,22px);overscroll-behavior:contain;
+}
+:is(#settingsOverlay,[id^="settingsSubOverlay-"],#whatsNewOverlay) .settings-panel-head{gap:10px}
+:is(#settingsOverlay,[id^="settingsSubOverlay-"],#whatsNewOverlay) .settings-panel-head h2{
+  color:var(--prefs-title);min-width:0;overflow-wrap:anywhere;line-height:1.3;
+}
+:is(#settingsOverlay,[id^="settingsSubOverlay-"],#whatsNewOverlay) :is(.settings-close-btn,.settings-back-btn){
+  width:40px;height:40px;background:var(--prefs-card);color:var(--prefs-text);
+  padding:0;display:grid;place-items:center;flex:none;border-radius:50%;
+}
+#settingsOverlay .settings-group{font-weight:700;font-size:13px;margin:14px 4px 7px;color:var(--prefs-text)}
+#settingsOverlay .settings-nav-list{background:var(--prefs-card);border-radius:18px;padding:0 13px;margin:0}
+#settingsOverlay .settings-nav-row{min-height:62px;padding:11px 0;gap:10px;border-color:var(--prefs-line);font-family:inherit}
+#settingsOverlay .settings-nav-row:active{opacity:.68}
+#settingsOverlay .settings-nav-icon{border-radius:10px;background:#235fc7;color:white}
+#settingsOverlay .settings-nav-icon svg{width:19px;height:19px}
+#settingsOverlay [data-open-settings="reset"] .settings-nav-icon{background:#bd3946}
+#settingsOverlay .settings-nav-text{min-width:0;overflow-wrap:anywhere}
+#settingsOverlay .settings-nav-title{color:var(--prefs-title);line-height:1.25}
+#settingsOverlay :is(.settings-nav-sub,.settings-nav-arrow){color:var(--prefs-text);line-height:1.35}
+[id^="settingsSubOverlay-"] .summary-card{background:var(--prefs-card)!important;border-radius:18px;box-shadow:none}
+#whatsNewOkBtn,#showLatestWhatsNewBtn{background:#235fc7;color:white}
+#whatsNewList,#historieList ul{margin:0 0 18px;padding-left:20px;line-height:1.55;font-size:15px;overflow-wrap:anywhere}
+#whatsNewList li+li,#historieList li+li{margin-top:8px}
+#whatsNewList li::marker,#historieList li::marker{color:var(--prefs-blue)}
+#historieList details{background:var(--prefs-card);border-radius:15px;margin-top:8px;padding:0 14px}
+#historieList summary{cursor:pointer;font-size:14px;color:var(--prefs-blue);padding:14px 0;font-weight:700}
+#historieList ul{margin:0;padding-bottom:15px;font-size:14px}
 </style>
 </head>
 <body>
@@ -1846,6 +1888,7 @@
         <button class="settings-close-btn" id="settingsCloseBtn" aria-label="Schließen">×</button>
       </div>
 
+      <h3 class="settings-group">App &amp; Anzeige</h3>
       <div class="settings-nav-list">
         <button type="button" class="settings-nav-row" data-open-settings="darstellung">
           <span class="settings-nav-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg></span>
@@ -1857,14 +1900,17 @@
           <span class="settings-nav-text"><span class="settings-nav-title">Sichtbare Bereiche</span><span class="settings-nav-sub">Welche Tabs angezeigt werden</span></span>
           <span class="settings-nav-arrow">›</span>
         </button>
-        <button type="button" class="settings-nav-row" data-open-settings="backup">
-          <span class="settings-nav-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17.5a4.5 4.5 0 0 1-.9-8.9A5.5 5.5 0 0 1 16.7 7 4.5 4.5 0 0 1 17.2 15.9"/><path d="M12 10.5v8M9 15.5l3 3 3-3"/></svg></span>
-          <span class="settings-nav-text"><span class="settings-nav-title">Backup</span><span class="settings-nav-sub">Sichern, wiederherstellen, automatisch</span></span>
+        <button type="button" class="settings-nav-row" data-open-settings="historie">
+          <span class="settings-nav-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span>
+          <span class="settings-nav-text"><span class="settings-nav-title">Update-Historie</span><span class="settings-nav-sub">Neuerungen nachlesen</span></span>
           <span class="settings-nav-arrow">›</span>
         </button>
+      </div>
+      <h3 class="settings-group">Finanzen</h3>
+      <div class="settings-nav-list">
         <button type="button" class="settings-nav-row" data-open-settings="kontostand">
           <span class="settings-nav-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="6" cy="18" rx="4" ry="1.6"/><path d="M2 18v-3"/><path d="M10 18v-3"/><ellipse cx="6" cy="15" rx="4" ry="1.6"/><ellipse cx="13" cy="20" rx="4" ry="1.6"/><path d="M9 20v-4"/><path d="M17 20v-4"/><ellipse cx="13" cy="16" rx="4" ry="1.6"/><ellipse cx="19" cy="17" rx="4" ry="1.6"/><path d="M15 17v-5"/><path d="M23 17v-5"/><ellipse cx="19" cy="12" rx="4" ry="1.6"/></svg></span>
-          <span class="settings-nav-text"><span class="settings-nav-title">Kontostand</span><span class="settings-nav-sub">Import, Dauerauftrag-Vorlagen, Titel-Vorschläge</span></span>
+          <span class="settings-nav-text"><span class="settings-nav-title">Kontostand</span><span class="settings-nav-sub">Import, Daueraufträge und Titelvorschläge</span></span>
           <span class="settings-nav-arrow">›</span>
         </button>
         <button type="button" class="settings-nav-row" data-open-settings="vertraege">
@@ -1872,14 +1918,17 @@
           <span class="settings-nav-text"><span class="settings-nav-title">Verträge</span><span class="settings-nav-sub">Import und Kündigungserinnerungen</span></span>
           <span class="settings-nav-arrow">›</span>
         </button>
+      </div>
+      <h3 class="settings-group">Datenverwaltung</h3>
+      <div class="settings-nav-list">
+        <button type="button" class="settings-nav-row" data-open-settings="backup">
+          <span class="settings-nav-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17.5a4.5 4.5 0 0 1-.9-8.9A5.5 5.5 0 0 1 16.7 7 4.5 4.5 0 0 1 17.2 15.9"/><path d="M12 10.5v8M9 15.5l3 3 3-3"/></svg></span>
+          <span class="settings-nav-text"><span class="settings-nav-title">Backup</span><span class="settings-nav-sub">Sicherungen erstellen und wiederherstellen</span></span>
+          <span class="settings-nav-arrow">›</span>
+        </button>
         <button type="button" class="settings-nav-row" data-open-settings="reset">
           <span class="settings-nav-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg></span>
           <span class="settings-nav-text"><span class="settings-nav-title">Zurücksetzen</span><span class="settings-nav-sub">Alle Daten löschen</span></span>
-          <span class="settings-nav-arrow">›</span>
-        </button>
-        <button type="button" class="settings-nav-row" data-open-settings="historie">
-          <span class="settings-nav-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span>
-          <span class="settings-nav-text"><span class="settings-nav-title">Update-Historie</span><span class="settings-nav-sub">Alle bisherigen Änderungen</span></span>
           <span class="settings-nav-arrow">›</span>
         </button>
       </div>
@@ -2064,9 +2113,9 @@
     <div class="settings-panel" style="text-align:left;">
       <div class="settings-panel-head" style="margin-bottom:14px;">
         <h2>🎉 Neu in dieser Version</h2>
-        <button type="button" class="settings-close-btn" id="whatsNewCloseBtn">✕</button>
+        <button type="button" class="settings-close-btn" id="whatsNewCloseBtn" aria-label="Schließen">✕</button>
       </div>
-      <div id="whatsNewList" style="margin:0 0 20px;color:var(--ink);font-size:15px;line-height:1.7;"></div>
+      <ul id="whatsNewList"></ul>
       <button type="button" class="settings-btn" id="whatsNewOkBtn" style="margin-bottom:0;">Verstanden</button>
     </div>
   </div>
@@ -4616,6 +4665,7 @@ var nativeStorage = {
     document.querySelectorAll('[data-open-settings]').forEach(function(btn){
       btn.addEventListener('click', function(){
         var key = btn.dataset.openSettings;
+        if(key==='historie') renderUpdateHistorie();
         var sub = document.getElementById('settingsSubOverlay-'+key);
         if(!sub) return;
         document.getElementById('settingsOverlay').classList.remove('open');
@@ -6109,11 +6159,7 @@ var nativeStorage = {
   var pendingFreshRestoreCheck = false;
 
   /* ---------- "Neu in dieser Version"-Hinweis nach einem Update ---------- */
-  // Bei kuenftigen spuerbaren Aenderungen einen neuen Eintrag am ENDE dieser
-  // Liste ergaenzen (Versionskennung als Datum, aufsteigend). Werden mehrere
-  // Versionen uebersprungen (z.B. Update nach laengerer Pause), zeigt der
-  // Dialog automatisch die Aenderungen ALLER seither erschienenen Versionen
-  // zusammen an, nicht nur die der neuesten.
+  // Neue Hinweise mit fortlaufender interner Nummer am Ende ergänzen.
   var WHATS_NEW_KEY = 'household-last-seen-version';
   var CHANGELOG = [
     { version:1, date:'15.09.2026, 19:30 Uhr', items:[
@@ -6775,29 +6821,35 @@ var nativeStorage = {
     ]},
     { version:202, date:'29.09.2026, 12:45 Uhr', items:[
       'Der Einnahmen/Ausgaben-Balken klappt jetzt sanft ein, wenn man nach unten scrollt, und wieder aus, wenn man nach oben scrollt oder ganz oben ankommt - gibt mehr Platz für Inhalte beim Scrollen'
+    ]},
+    { version:203, date:'23.12.2026 · Build 627', items:[
+      'Hellblaue Akzente und einheitliche Abstände erleichtern die Orientierung.',
+      'Geänderte Beträge werden sanft eingeblendet.'
+    ]},
+    { version:204, date:'23.12.2026 · Build 628', items:[
+      'Buchungen haben wieder neutrale Hintergründe. Datum und Haken zeigen weiterhin den Status an.'
+    ]},
+    { version:205, date:'23.12.2026 · Einstellungen', items:[
+      'Die Einstellungen sind jetzt in „App & Anzeige“, „Finanzen“ und „Datenverwaltung“ gegliedert.',
+      'Nach einem Update siehst du die wichtigsten Änderungen beim ersten Start.',
+      'In der Update-Historie kannst du frühere Änderungen einzeln aufklappen.'
     ]}
   ];
   var APP_VERSION = CHANGELOG[CHANGELOG.length-1].version;
 
-  function showWhatsNewDialog(entries){
+  function changeItems(entry){
+    return entry.items.map(function(item){ return '<li>'+escapeHtml(item)+'</li>'; }).join('');
+  }
+
+  function showWhatsNewDialog(fromHistory){
     var overlay = document.getElementById('whatsNewOverlay');
-    var list = document.getElementById('whatsNewList');
-    if(!overlay || !list) return;
-    var html = '';
-    var showVersionLabels = entries.length > 1;
-    entries.forEach(function(entry){
-      if(showVersionLabels){
-        html += '<div style="font-size:11px;font-weight:700;color:var(--ink-soft);text-transform:uppercase;letter-spacing:0.04em;margin:14px 0 6px;">'+entry.date+'</div>';
-      }
-      entry.items.forEach(function(item){
-        html += '<div style="padding-left:16px;position:relative;margin-bottom:8px;">'+
-                  '<span style="position:absolute;left:0;">•</span>'+escapeHtml(item)+
-                '</div>';
-      });
-    });
-    list.innerHTML = html;
+    document.getElementById('whatsNewList').innerHTML = changeItems(CHANGELOG[CHANGELOG.length-1]);
     overlay.classList.add('open');
-    function close(){ overlay.classList.remove('open'); }
+    overlay.querySelector('.settings-panel').scrollTop = 0;
+    function close(){
+      overlay.classList.remove('open');
+      if(fromHistory) document.getElementById('settingsSubOverlay-historie').classList.add('open');
+    }
     document.getElementById('whatsNewOkBtn').onclick = close;
     document.getElementById('whatsNewCloseBtn').onclick = close;
   }
@@ -7747,52 +7799,22 @@ var nativeStorage = {
   }
 
   function renderUpdateHistorie(){
-    var showBtn = document.getElementById('showLatestWhatsNewBtn');
-    if(showBtn && !showBtn.dataset.wired){
-      showBtn.dataset.wired = '1';
-      showBtn.addEventListener('click', function(){
-        document.getElementById('settingsSubOverlay-historie').classList.remove('open');
-        showWhatsNewDialog([CHANGELOG[CHANGELOG.length-1]]);
-      });
-    }
     var container = document.getElementById('historieList');
-    if(!container) return;
-    var html = '';
-    for(var i = CHANGELOG.length - 1; i >= 0; i--){
-      var entry = CHANGELOG[i];
-      html += '<div style="margin-bottom:18px;">'+
-                '<div style="font-size:12.5px;font-weight:700;color:var(--primary);margin-bottom:6px;">'+entry.date+'</div>';
-      entry.items.forEach(function(item){
-        html += '<div style="padding-left:16px;position:relative;margin-bottom:6px;font-size:14px;color:var(--ink);line-height:1.45;">'+
-                  '<span style="position:absolute;left:0;">•</span>'+escapeHtml(item)+
-                '</div>';
-      });
-      html += '</div>';
-    }
-    container.innerHTML = html;
+    if(container.childElementCount) return;
+    document.getElementById('showLatestWhatsNewBtn').onclick = function(){
+      document.getElementById('settingsSubOverlay-historie').classList.remove('open');
+      showWhatsNewDialog(true);
+    };
+    container.innerHTML = CHANGELOG.slice().reverse().map(function(entry,i){
+      return '<details'+(i===0?' open':'')+'><summary>'+escapeHtml(entry.date)+'</summary><ul>'+changeItems(entry)+'</ul></details>';
+    }).join('');
   }
 
   function maybeShowWhatsNew(){
-    var seen = null;
-    try{ seen = nativeStorage.getItem(WHATS_NEW_KEY); }catch(e){}
-    if(seen === null || seen === ''){
-      // Erste Installation - nur merken, nichts anzeigen.
-      try{ nativeStorage.setItem(WHATS_NEW_KEY, String(APP_VERSION)); }catch(e){}
-      return;
-    }
-    var seenNum = parseInt(seen, 10) || 0;
-    // Migration: der alte Versions-Speicher enthielt Datums-Strings wie
-    // "2026.09.16" - parseInt liest daraus faelschlich 2026, was groesser
-    // ist als jede unserer neuen, kleinen Versionsnummern. Dadurch wuerde
-    // nie wieder etwas als "neu" erkannt. Unplausibel grosse Werte hier
-    // einmalig auf 0 zuruecksetzen, damit die Erkennung wieder korrekt
-    // funktioniert.
-    if(seenNum > 1000) seenNum = 0;
-    var unseen = CHANGELOG.filter(function(entry){ return entry.version > seenNum; });
-    if(unseen.length > 0){
-      showWhatsNewDialog(unseen);
-      try{ nativeStorage.setItem(WHATS_NEW_KEY, String(APP_VERSION)); }catch(e){}
-    }
+    var seen = nativeStorage.getItem(WHATS_NEW_KEY);
+    if(String(seen) === String(APP_VERSION)) return;
+    if(seen !== null && seen !== undefined && seen !== '') showWhatsNewDialog(false);
+    nativeStorage.setItem(WHATS_NEW_KEY, String(APP_VERSION));
   }
 
   async function maybeOfferFreshRestore(){
@@ -8009,7 +8031,6 @@ var nativeStorage = {
     setupAutoBackup(); // ersetzt die alte checkSyncReminder()-Erinnerung
     maybeOfferFreshRestore();
     maybeShowWhatsNew();
-    renderUpdateHistorie();
   }
 
   init();
@@ -8026,6 +8047,10 @@ if('serviceWorker' in navigator){
   // Dialoge), statt die App zu verlassen. Gibt true zurueck, wenn etwas
   // geschlossen wurde.
   window.closeAnyOpenOverlay = function(){
+    if(document.getElementById('whatsNewOverlay').classList.contains('open')){
+      document.getElementById('whatsNewCloseBtn').click();
+      return true;
+    }
     var closed = false;
 
     // Sonderfall Einstellungen: Ist gerade eine Unterseite offen, soll die

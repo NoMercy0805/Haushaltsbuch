@@ -24,6 +24,9 @@ jobs:
           distribution: 'temurin'
           cache: gradle
 
+      - name: Check settings navigation and update dialog
+        run: python3 tests/settings.py
+
       - name: Use fixed debug keystore
         run: |
           mkdir -p ~/.android
@@ -68,7 +71,11 @@ jobs:
         run: |
           APK_PATH=$(find app/build/outputs/apk/release -name "*.apk" | head -1)
           echo "Pruefe Signatur von: $APK_PATH"
-          keytool -printcert -jarfile "$APK_PATH" | grep "SHA1:" || echo "WARNUNG: Konnte Signatur nicht auslesen (unsignierte APK?)"
+          TOOLS=$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -1)
+          "$TOOLS/apksigner" verify --print-certs "$APK_PATH" > /tmp/household-signature
+          grep -i 'certificate SHA-1 digest: 90d794a69ca8588815183efa111202d654a9218c' /tmp/household-signature
+          "$TOOLS/aapt" dump badging "$APK_PATH" > /tmp/household-metadata
+          grep "package: name='com.schiwy.haushaltsbuch' versionCode='$GITHUB_RUN_NUMBER'" /tmp/household-metadata
 
       - name: Rename APK
         run: mv app/build/outputs/apk/release/app-release.apk app/build/outputs/apk/release/Haushaltsbuch.apk
@@ -93,3 +100,4 @@ jobs:
           gh release create "$TAG" "$APK#Haushaltsbuch.apk" --target "$GITHUB_SHA" \
             --title "Haushaltsbuch Build ${{ github.run_number }}" \
             --notes "Android-versionCode: ${{ github.run_number }}"
+          gh release view "$TAG" --json assets --jq '.assets[].name' | grep -Fx Haushaltsbuch.apk
