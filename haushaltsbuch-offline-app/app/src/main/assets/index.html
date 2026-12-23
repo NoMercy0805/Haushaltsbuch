@@ -1063,7 +1063,6 @@
     min-height:48px!important;padding:11px 14px!important;gap:0 11px!important;
     background:#fff!important;border-top:1px solid #dfdfdf!important;
   }
-  #betaList .beta-entry-row[data-reconciled="true"]{background:#f3fbf7!important;}
   #betaList .beta-entry-name{font-size:15.5px!important;font-weight:750!important;color:#1b1b1b!important;}
   #betaList .beta-entry-sub{font-size:12px!important;color:#5d5d5d!important;}
   #betaList .beta-entry-amount{font-size:16.5px!important;font-weight:800!important;}
@@ -1094,7 +1093,6 @@
   }
   html[data-theme="dark"] #betaList .beta-day-header{background:#27364b!important;color:#f5f5f5!important;}
   html[data-theme="dark"] #betaList .beta-entry-row{background:#2c2c2c!important;color:#f5f5f5!important;}
-  html[data-theme="dark"] #betaList .beta-entry-row[data-reconciled="true"]{background:#28332e!important;}
   html[data-theme="dark"] #betaList .beta-entry-row{border-top-color:#4c4c4c!important;}
   html[data-theme="dark"] #betaList .beta-day-box{background:#344d70!important;color:#f5f5f5!important;}
   html[data-theme="dark"] #betaList .beta-day-title,
@@ -8475,18 +8473,12 @@ html[data-theme="dark"] :is(#incomeList,#fixedList,#invoiceList,#paidInvoicesLis
 #contractList .action-icon-btn.neutral { background:rgba(120,120,120,.16); color:var(--ink); }
 #contractList .action-icon-btn.danger { background:rgba(242,75,86,.16); color:var(--expense); }
 html[data-theme="dark"] #contractList .action-icon-btn.danger { color:#ffa4a8; }
-/* Gemeinsame Abstände und Statusfarben der Buchungskarten */
+/* Gemeinsame Abstände und blaue Akzente der Buchungskarten */
 :root {
   --ledger-blue:#ecf2fc;
-  --ledger-open:#f6f9ff;
-  --ledger-clear:#f0faf5;
-  --ledger-late:#fff2f2;
 }
 html[data-theme="dark"] {
   --ledger-blue:#27364b;
-  --ledger-open:#292f39;
-  --ledger-clear:#26362f;
-  --ledger-late:#402c30;
 }
 #betaList { padding-inline:11px!important; }
 #betaList .beta-day-group { margin-bottom:8px!important; }
@@ -8509,20 +8501,6 @@ html[data-theme="dark"] {
 :is(#incomeList,#fixedList,#autoFixedList,#invoiceList,#paidInvoicesList,#potTransactions) .compact-group-header {
   padding:8px 12px;
   border-radius:10px;
-}
-html:root #betaList .beta-entry-row[data-reconciled="false"],
-#invoiceList .compact-list-row:not(.is-paid),
-#vcList .entry-status-due, #loanList .entry-status-due {
-  background:var(--ledger-open)!important;
-}
-html:root #betaList .beta-entry-row[data-reconciled="true"],
-#invoiceList .compact-list-row.is-paid,
-:is(#paidInvoicesList,#paidLoansList) .compact-list-row,
-#vcList .entry-status-clear, #loanList .entry-status-clear {
-  background:var(--ledger-clear)!important;
-}
-#invoiceList .compact-list-row:not(.is-paid):has(.invoice-overdue) {
-  background:var(--ledger-late)!important;
 }
 </style>
 <script>
