@@ -73,9 +73,14 @@ checks="""
       state.variableContributions=[{id:'abc',date:todayISO(),amount:200}];
       state.variablePayments=[{id:'def',date:todayISO(),amount:50}];
       state.openInvoices=[{id:'bill',name:'Test',dueDate:todayISO(),amount:40,paid:false}];
+      state.variableCosts=[{id:'var',name:'Beispiel',monthlyAmount:100,actualAmount:80,interval:'monatlich',dueMonth:1,dueYear:2027}];
+      const end=new Date();end.setDate(end.getDate()+17);
+      state.contracts=[{id:'cts',name:'Mustervertrag',start:todayISO(),end:[end.getFullYear(),String(end.getMonth()+1).padStart(2,'0'),String(end.getDate()).padStart(2,'0')].join('-'),notice:'1w',status:'aktiv'}];
+      contractsUi.render();
+      expect(byId('contractSummary').querySelector('.loan-summary-progress strong').textContent==='10','deadline');
       renderUebersicht();renderVariabel();renderKredite();renderTilgungsplan();
       verifyHeroes();
-      for(const [key,pct] of Object.entries({fixed:55,pot:25,loan:50,invoice:100,tilgung:100})){
+      for(const [key,pct] of Object.entries({fixed:60,vc:20,pot:25,loan:50,invoice:100,tilgung:100})){
         const value=byId(key+'Summary').querySelector('.loan-summary-progress strong').textContent;
         expect(value===pct+' %',key+' '+value);
       }

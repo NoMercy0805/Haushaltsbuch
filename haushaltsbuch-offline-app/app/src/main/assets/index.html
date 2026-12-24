@@ -3814,8 +3814,8 @@ var nativeStorage = {
     summaryEl.innerHTML =
       '<div class="hero-card-label" style="color:var(--hero-neutral-text);">Schuldenfrei in</div>'+
       '<div class="hero-card-value">'+durationLabel+'</div>'+
-      '<div class="hero-card-value">'+durationLabel+'</div>'+
       shareRing(roundCents(sum(activeLoans,'remainingBalance')-plan[0].totalRemaining),plan[0].totalPaid,'Tilgung','Tilgungsanteil im ersten Planmonat')+
+      '<div class="hero-card-sub-row">'+
         '<div><div class="hero-card-sub-label" style="color:var(--hero-neutral-sub);">Planende</div><div class="hero-card-sub-value">'+lastMonth.monthLabel+'</div></div>'+
         '<div><div class="hero-card-sub-label" style="color:var(--hero-neutral-sub);">Betrag/Monat</div><div class="hero-card-sub-value">'+fmtEUR(totalMonthlyBudget)+'</div></div>'+
       '</div>';
