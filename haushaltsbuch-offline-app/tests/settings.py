@@ -61,7 +61,7 @@ checks="""
             const ring=card.querySelector('.cc-hero-heading .loan-summary-progress');
             expect(ring && ring.offsetWidth>=76 && !/NaN|undefined|Infinity/.test(ring.textContent),'ring '+card.id);
             expect(card.offsetHeight===ref.offsetHeight && card.offsetWidth===ref.offsetWidth,'size '+card.id+' '+card.offsetHeight+' vs '+ref.offsetHeight);
-            expect(card.scrollWidth<=card.clientWidth+1 && card.scrollHeight<=card.clientHeight+1,'overflow '+card.id);
+            expect(card.scrollWidth<=card.clientWidth+1 && card.scrollHeight<=card.clientHeight+1,'overflow '+card.id+' '+[card.scrollWidth,card.clientWidth,card.scrollHeight,card.clientHeight]);
           });
         }
         host.remove();
