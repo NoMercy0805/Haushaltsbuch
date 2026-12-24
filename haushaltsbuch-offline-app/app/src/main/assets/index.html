@@ -8606,9 +8606,16 @@ html[data-theme="dark"] #tilgungsplanSubView{
 .tp-editor summary svg,#tpToggle,.tp-more,.tp-result em,.tp-current summary small{color:var(--tp-blue)}
 .tp-stamp{position:relative;display:grid;place-items:center;flex:none;width:51px;height:46px;background:var(--tp-tile);border-radius:11px;color:var(--tp-blue);font-size:14px;line-height:1;padding:5px}
 .tp-stamp small{font-size:12px}
-.tp-stamp:before,.tp-stamp:after{content:"";position:absolute;height:55px;width:2px;bottom:100%;background:var(--tp-line)}
-.tp-stamp:after{top:100%;bottom:auto}
-.tp-loan:first-child .tp-stamp:before,.tp-loan[open] .tp-stamp:after,.tp-loan:last-of-type .tp-stamp:after{display:none}
+#tilgungPerLoanSummary .tp-loan summary{
+  --axis:36px;
+  --line-top:var(--tp-line);--line-bottom:var(--tp-line);
+  background-image:linear-gradient(var(--line-top),var(--line-top)),linear-gradient(var(--line-bottom),var(--line-bottom));
+  background-size:2px calc(50% - 24px);background-repeat:no-repeat;
+  background-position:calc(var(--axis) - 1px) top,calc(var(--axis) - 1px) bottom;
+}
+#tilgungPerLoanSummary .tp-loan:first-child summary{--line-top:transparent}
+#tilgungPerLoanSummary .tp-loan:last-of-type summary,#tilgungPerLoanSummary .tp-loan[open] summary{--line-bottom:transparent}
+@media(max-width:360px){#tilgungPerLoanSummary .tp-loan summary{--axis:33px}}
 .tp-stack summary{overflow:hidden}
 .tp-card small{display:block;color:var(--ink-soft);font-weight:500;font-size:12px;margin-top:3px}
 .tp-stamp small{margin:0;color:inherit;font-weight:700}
@@ -8662,8 +8669,6 @@ html body :is(#tilgungPerLoanSummary .tp-stamp,#betaList .beta-day-box,.entry-du
 html[data-theme="dark"] #betaList .beta-day-box{background:linear-gradient(#27364b,#27364b) padding-box,var(--stamp-edge) border-box!important}
 #tilgungPerLoanSummary .tp-stamp{--stamp-size:48px;color:var(--ink);font-size:13px}
 #tilgungPerLoanSummary .tp-stamp small{font-size:11px}
-#tilgungPerLoanSummary .tp-stamp:before{bottom:calc(100% + 3px)}
-#tilgungPerLoanSummary .tp-stamp:after{top:calc(100% + 3px)}
 #betaList .beta-day-box{--stamp-size:36px;font-size:17px!important}
 #vcList .vc-card-top{grid-template-columns:44px minmax(0,1fr) minmax(0,max-content)}
 #vcList .entry-due-date{font-size:12px}
