@@ -140,6 +140,28 @@ checks="""
       const m=simulateSnowball(84.24);
       expect(m[0].extraAfter===109.24 && m[1].extraBefore===109.24 && m[1].detail[0].extra===109.24,'combined');
       expect(one('.tp-result').textContent.includes('109,24'),'combined preview');
+      state.openInvoices.push({id:'paid',name:'Bezahlt',paid:true,paidDate:todayISO(),amount:42});
+      showPaidInvoicesHistory=true;
+      renderInvoices();
+      const fixture=document.createElement('div');
+      document.body.appendChild(fixture);
+      for(const src of ['invoiceList','paidInvoicesList','vcList','potTransactions','betaList']){
+        const node=byId(src);
+        fixture.appendChild(node);
+        node.style.display='block';
+        node.style.width=innerWidth+'px';
+      }
+      byId('betaList').innerHTML='<div class="beta-day-header"><span class="beta-day-box">24</span></div>';
+      for(const mode of ['light','dark']){
+        document.documentElement.dataset.theme=mode;
+        for(const sel of ['.tp-stamp','#invoiceList .entry-due-date','#paidInvoicesList .entry-due-date','#vcList .entry-due-date','#potTransactions .entry-due-date','.beta-day-box']){
+          const el=one(sel);
+          expect(el && el.offsetWidth>=34 && el.offsetWidth===el.offsetHeight,'circle '+sel+' '+(el&&el.offsetWidth));
+          const style=getComputedStyle(el);
+          expect(style.borderRadius==='50%' && style.backgroundImage.includes('gradient'),'ring '+sel);
+          expect(el.scrollHeight<=el.clientHeight+1 && el.scrollWidth<=el.clientWidth+1,'clipping '+sel);
+        }
+      }
       document.title='PASS';
     }catch(error){document.title='FAIL '+error.message}
   });

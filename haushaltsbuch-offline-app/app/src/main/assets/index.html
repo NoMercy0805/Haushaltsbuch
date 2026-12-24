@@ -3296,13 +3296,17 @@ var nativeStorage = {
     }
     var html2 = '<div class="compact-list">';
     paid.forEach(function(inv){
-      var dateLabel = '–';
+      var dateLabel = '–', paidStamp = '';
       if(inv.paidDate && /^\d{4}-\d{2}-\d{2}$/.test(inv.paidDate)){
         var pd = parseISO(inv.paidDate);
         dateLabel = String(pd.getDate()).padStart(2,'0')+'.'+String(pd.getMonth()+1).padStart(2,'0')+'.'+pd.getFullYear();
+        if(!isNaN(pd.getTime())){
+          paidStamp='<time class="entry-due-date" datetime="'+inv.paidDate+'" aria-label="Bezahlt am '+dateLabel+'" title="'+dateLabel+'">'+
+            '<span>'+String(pd.getDate()).padStart(2,'0')+'</span><span class="entry-due-date-sub">'+MONTH_NAMES[pd.getMonth()].slice(0,3)+'</span></time>';
+        }
       }
-      html2 += '<div class="compact-list-row" data-id="'+inv.id+'">'+
-                '<span class="compact-name-wrap"><span class="compact-name">'+escapeHtml(inv.name)+'</span><span class="compact-sub">Bezahlt am '+dateLabel+'</span></span>'+
+      html2 += '<div class="compact-list-row" data-id="'+inv.id+'">'+paidStamp+
+                '<span class="compact-name-wrap"><span class="compact-name">'+escapeHtml(inv.name)+'</span><span class="compact-sub">'+(paidStamp?'Bezahlt · '+pd.getFullYear():'Ohne Bezahldatum')+'</span></span>'+
                 '<span class="compact-amount" style="color:var(--savings);">'+fmtEUR(inv.amount)+'</span>'+
                 '<span class="compact-actions">'+
                   '<span class="action-icon-btn-wrap"><button class="action-icon-btn neutral" data-action="toggle-paid" data-id="'+inv.id+'" aria-label="Als offen markieren" title="Als offen markieren"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg></button><span class="action-icon-btn-label">Als offen markieren</span></span>'+
@@ -3783,7 +3787,7 @@ var nativeStorage = {
     var date=new Date(first.year,first.month+offset,1);
     var year=date.getFullYear(), name=MONTH_NAMES[date.getMonth()];
     return {name:name,year:year,key:year+'-'+date.getMonth(),full:name+' '+year,
-      stamp:'<span class="tp-stamp" aria-hidden="true">'+name.slice(0,3).toUpperCase()+'<small>'+year+'</small></span>'};
+      stamp:'<span class="tp-stamp">'+name.slice(0,3).toUpperCase()+'<small>'+year+'</small></span>'};
   }
 
   function renderPayoffs(plan,loans,first,change){
@@ -6824,6 +6828,9 @@ var nativeStorage = {
       'Unter Kreditenden siehst du die nächsten drei Abschlüsse und kannst alle weiteren einblenden.',
       'Die Vorschau zeigt die Aufteilung deiner frei werdenden Rate und den neuen Zusatzbetrag ab dem Folgemonat.',
       'Im Tilgungsplan kannst du die Monate einzeln oder alle zusammen aufklappen.'
+    ]},
+    { version:209, date:'24.12.2026 · Datumsringe', items:[
+      'Kreditenden, Rechnungen, variable Kosten, Spartopf und Kontostand zeigen das Datum jetzt im Ring. Die Farben der Fälligkeiten bleiben erhalten.'
     ]}
   ];
   var APP_VERSION = CHANGELOG[CHANGELOG.length-1].version;
@@ -8636,6 +8643,43 @@ html[data-theme="dark"] #tilgungsplanSubView{
 #tilgungsplanSubView .tp-card :focus-visible{outline:2px solid var(--tp-blue);outline-offset:-3px}
 @media(max-width:360px){#tilgungsplanSubView .tp-card summary{gap:7px;padding:11px 9px}.tp-body{padding:11px}.tp-split>div{font-size:12px}}
 @media(prefers-reduced-motion:no-preference){.tp-card[open] .tp-body{animation:tpOpen .18s ease-out}@keyframes tpOpen{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}}
+
+/* Ein voller Rand kennzeichnet ein Datum, keine Fortschrittsangabe. */
+:is(#tilgungPerLoanSummary .tp-stamp,#betaList .beta-day-box,.entry-due-date){
+  --stamp-size:44px;
+  --stamp-edge:linear-gradient(145deg,var(--ring-start),var(--ring-mid) 53%,var(--ring-end));
+  --stamp-center:var(--surface-solid);
+  box-sizing:border-box!important;flex:0 0 var(--stamp-size)!important;
+  width:var(--stamp-size)!important;height:var(--stamp-size)!important;
+  border-radius:50%!important;border:3px solid transparent!important;padding:0!important;
+
+  display:flex!important;flex-direction:column;justify-content:center;align-items:center;
+  gap:1px;line-height:1.04;font-variant-numeric:tabular-nums;letter-spacing:0;
+}
+html body :is(#tilgungPerLoanSummary .tp-stamp,#betaList .beta-day-box,.entry-due-date){
+  background:linear-gradient(var(--stamp-center),var(--stamp-center)) padding-box,var(--stamp-edge) border-box!important;
+}
+html[data-theme="dark"] #betaList .beta-day-box{background:linear-gradient(#27364b,#27364b) padding-box,var(--stamp-edge) border-box!important}
+#tilgungPerLoanSummary .tp-stamp{--stamp-size:48px;color:var(--ink);font-size:13px}
+#tilgungPerLoanSummary .tp-stamp small{font-size:11px}
+#tilgungPerLoanSummary .tp-stamp:before{bottom:calc(100% + 3px)}
+#tilgungPerLoanSummary .tp-stamp:after{top:calc(100% + 3px)}
+#betaList .beta-day-box{--stamp-size:36px;font-size:17px!important}
+#vcList .vc-card-top{grid-template-columns:44px minmax(0,1fr) minmax(0,max-content)}
+#vcList .entry-due-date{font-size:12px}
+.entry-due-date .entry-due-date-sub{font-size:10px}
+#paidInvoicesList .entry-due-date{--entry-accent:var(--savings);margin-inline-end:8px}
+#invoiceList .entry-due-date.invoice-overdue{--entry-accent:var(--expense)}
+:is(.entry-status-clear,.entry-status-due,#paidInvoicesList) .entry-due-date{
+  --stamp-edge:linear-gradient(145deg,var(--entry-accent),var(--entry-accent));
+  --stamp-edge:linear-gradient(145deg,color-mix(in srgb,var(--entry-accent) 78%,black),var(--entry-accent) 55%,color-mix(in srgb,var(--entry-accent) 68%,white));
+}
+#invoiceList .entry-due-date:not(:has(span)){--stamp-edge:linear-gradient(var(--rule),var(--rule))}
+@media(max-width:360px){
+  :is(#invoiceList,#paidInvoicesList,#vcList,#potTransactions) .entry-due-date{--stamp-size:40px}
+  #vcList .vc-card-top{grid-template-columns:40px minmax(0,1fr) minmax(0,max-content)}
+  #betaList .beta-day-box{--stamp-size:34px}
+}
 </style>
 <script>
 (function(){'use strict';
