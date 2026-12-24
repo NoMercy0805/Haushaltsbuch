@@ -100,6 +100,46 @@ checks="""
       checkPaid('5 von 5',100);
       state.loans=[];
       checkPaid('–',0);
+      function sample(id,balance,rate,pct=100){
+        return {id,name:'PayPal – '+id,remainingBalance:balance,originalAmount:balance,monthlyPayment:rate,carryoverPct:pct};
+      }
+      state.loans=[sample('Reifen',141.47,70.73,25),sample('Hofmeister (Paidi)',204.12,0),sample('Watch',900,40),sample('Dreame',4600,50)];
+      setTilgungExtra(84.24);
+      renderTilgungsplan();
+      const one=q=>document.querySelector(q);
+      const all=q=>document.querySelectorAll(q);
+      expect(all('.tp-loan:not([hidden])').length===3,'three payoffs');
+      one('.tp-more').click();
+      expect(all('.tp-loan:not([hidden])').length===4,'expand payoffs');
+      expect(all('.tp-month[open]').length===1 && one('.tp-current').open,'current month');
+      byId('tpToggle').click();
+      expect(!one('.tp-month:not([open])'),'expand months');
+      byId('tpToggle').click();
+      expect(!one('.tp-month[open]'),'collapse months');
+      one('.tp-loan summary').click();
+      expect(one('.tp-loan').open && one('.tp-result').textContent.includes('101,92'),'forecast');
+      expect(one('.tp-split').textContent.includes('53,05') && one('.tp-split').textContent.includes('17,68'),'share');
+      one('[data-share="50"]').click();
+      expect(one('.tp-loan').open && one('.tp-result').textContent.includes('119,61') && one('.tp-result small'),'recalculate');
+      one('[data-share="0"]').click();
+      expect(simulateSnowball(84.24)[0].extraAfter===84.24,'zero');
+      one('[data-share="100"]').click();
+      expect(simulateSnowball(84.24)[0].extraAfter===154.97,'full');
+      const view=byId('tilgungsplanSubView');
+      document.body.appendChild(view);
+      view.style.display='block';
+      view.style.width=innerWidth+'px';
+      for(const mode of ['light','dark']){
+        document.documentElement.dataset.theme=mode;
+        for(const node of all('.tp-loan[open],.tp-split,.tp-result,.tp-editor summary,.tp-choices')){
+          expect(node.offsetWidth>0 && node.scrollWidth<=node.clientWidth+1,'width '+node.className);
+        }
+      }
+      state.loans=[sample('A',20,20,25),sample('B',40,40,50),sample('C',900,50)];
+      renderTilgungsplan();
+      const m=simulateSnowball(84.24);
+      expect(m[0].extraAfter===109.24 && m[1].extraBefore===109.24 && m[1].detail[0].extra===109.24,'combined');
+      expect(one('.tp-result').textContent.includes('109,24'),'combined preview');
       document.title='PASS';
     }catch(error){document.title='FAIL '+error.message}
   });

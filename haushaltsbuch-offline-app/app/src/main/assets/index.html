@@ -1422,11 +1422,10 @@ html[data-theme="dark"] :is(#settingsOverlay,[id^="settingsSubOverlay-"],#whatsN
         <div id="tilgungsplanSubView" style="display:none;">
         <div class="hero-sticky-wrap"><div class="hero-card hero-neutral" id="tilgungSummary"></div></div>
 
-        <div class="summary-card">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-            <span style="color:var(--ink-soft);font-size:13px;">Zusätzlicher Betrag pro Monat</span>
-            <button type="button" class="icon-btn info-btn" id="tilgungInfoBtn" aria-label="Info zur Methode" style="border-radius:50%;">i</button>
-          </div>
+        <details class="tp-card tp-editor">
+          <summary><svg viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" fill="none" stroke-width="2" aria-hidden="true"><path d="M4 16 17 3l4 4L8 20l-5 1zM14 6l4 4"/></svg><span>Monatliche Sondertilgung</span><b id="tpExtra"></b></summary>
+          <div class="tp-body">
+          <div class="tp-line"><label for="tilgungExtraInput">Zusätzlicher Betrag pro Monat</label><button type="button" class="icon-btn info-btn" id="tilgungInfoBtn" aria-label="Info zur Methode">i</button></div>
           <input type="text" inputmode="decimal" data-cent-input id="tilgungExtraInput" style="display:block;width:100%;text-align:center;background:none;border:none;border-bottom:2px solid var(--hero-neutral-text);color:var(--ink);font-size:30px;font-weight:800;font-family:var(--sans);padding:0 0 6px;margin-bottom:14px;">
           <div style="display:flex;gap:8px;" id="tilgungExtraChips">
             <button type="button" class="tilgung-extra-chip" data-extra-value="50">50 €</button>
@@ -1434,11 +1433,11 @@ html[data-theme="dark"] :is(#settingsOverlay,[id^="settingsSubOverlay-"],#whatsN
             <button type="button" class="tilgung-extra-chip" data-extra-value="150">150 €</button>
             <button type="button" class="tilgung-extra-chip" data-extra-value="200">200 €</button>
           </div>
-        </div>
+          </div>
+        </details>
 
         <div id="tilgungPerLoanSummary"></div>
-
-        <h2 class="ledger-list-heading">Tilgungsplan</h2>
+        <div class="tp-heading"><h2>Tilgungsplan</h2><button type="button" id="tpToggle" hidden>Alle aufklappen</button></div>
         <div id="tilgungList"></div>
 
         <div class="section-toggle-row" id="tilgungHistoryHeader">
@@ -3687,16 +3686,19 @@ var nativeStorage = {
     var i = 0;
     var safetyLimit = maxMonths || 600;
 
+    var runningExtra=extraPerMonth;
     function markIfPaidOff(loan){
       if(loan.balance <= 0.005 && !loan._counted){
         loan._counted = true;
         var transferred = roundCents(loan.monthlyPayment * loan.carryoverPct / 100);
+        runningExtra=roundCents(runningExtra+transferred);
         currentBudget = roundCents(currentBudget - loan.monthlyPayment + transferred);
       }
     }
 
     while(loans.some(function(l){ return l.balance > 0.005; }) && i < safetyLimit){
       i++;
+      var extraBefore=runningExtra;
       var budget = currentBudget;
       var detail = [];
       var unusedForOtherExpenses = 0;
@@ -3734,6 +3736,7 @@ var nativeStorage = {
       var refMonth = getTilgungCurrentMonth();
       var monthDate = new Date(refMonth.year, refMonth.month + (i-1), 1);
       months.push({
+        extraBefore:extraBefore,extraAfter:runningExtra,
         month:i, monthLabel: monthAbbrevLabel(monthDate.getFullYear(), monthDate.getMonth()),
         detail:detail, totalPaid: roundCents(detail.reduce(function(s,d){ return s+d.rate+d.extra; }, 0)),
         totalRemaining: Math.round(totalRemaining*100)/100
@@ -3776,7 +3779,124 @@ var nativeStorage = {
     return result;
   }
 
-  function renderTilgungsplan(){
+  function planDate(first,offset){
+    var date=new Date(first.year,first.month+offset,1);
+    var year=date.getFullYear(), name=MONTH_NAMES[date.getMonth()];
+    return {name:name,year:year,key:year+'-'+date.getMonth(),full:name+' '+year,
+      stamp:'<span class="tp-stamp" aria-hidden="true">'+name.slice(0,3).toUpperCase()+'<small>'+year+'</small></span>'};
+  }
+
+  function renderPayoffs(plan,loans,first,change){
+    var root=document.getElementById('tilgungPerLoanSummary');
+    var expanded=root.dataset.expanded==='true';
+    var open=new Set(Array.from(root.querySelectorAll('details[open]'),el=>el.dataset.id));
+    var rows=[];
+    plan.forEach(function(m,index){
+      var endings=m.detail.filter(d=>d.remainingAfter<=0.005);
+      endings.forEach(function(d){
+        var loan=loans.get(d.id), id=String(d.id), pct=getLoanCarryoverPct(loan);
+        var amount=roundCents(loan.monthlyPayment*pct/100);
+        var free=roundCents(loan.monthlyPayment-amount);
+        var date=planDate(first,index), next=planDate(first,index+1);
+        var last=m.totalRemaining<=0.005;
+        var card=document.createElement('details');
+        card.className='tp-card tp-loan';
+        card.dataset.id=id;
+        card.open=open.has(id);
+        var impact='';
+        if(change && change.id===id && change.months && plan[plan.length-1].totalRemaining<=0.005){
+          var diff=plan.length-change.months;
+          impact='<small role="status">'+(diff===0?'Planende unverändert':Math.abs(diff)+(Math.abs(diff)===1?' Monat':' Monate')+(diff<0?' früher':' später')+' als zuvor')+'</small>';
+        }
+        var preview=last ? '<b>Schuldenfrei ab '+next.full+'</b><small>Keine weitere Sondertilgung nötig</small>' :
+          'Sondertilgung ab '+next.full+'<b>'+fmtEUR(m.extraBefore)+' → <em>'+fmtEUR(m.extraAfter)+'</em></b>'+
+          (endings.length>1?'<small>Inklusive aller '+endings.length+' endenden Raten</small>':'');
+        var controls=last || !loan.monthlyPayment ? '' :
+          '<p>Wie viel soll in die Sondertilgung fließen?</p>'+
+          '<div class="tp-choices" role="group" aria-label="Übernahme der Rate">'+
+          [0,25,50,75,100].map(v=>'<button type="button" data-share="'+v+'" aria-pressed="'+(v===pct)+'">'+v+' %</button>').join('')+'</div>'+
+          '<div class="tp-bar"><i style="width:'+pct+'%"></i></div>'+
+          '<div class="tp-split"><div>Sondertilgung<b>+'+fmtEUR(amount)+'</b></div><div>Monatlich frei<b>'+fmtEUR(free)+'</b></div></div>';
+        card.innerHTML='<summary>'+date.stamp+'<span>'+escapeHtml(loan.name)+
+          '<small class="tp-when">Letzte Rate im '+date.full+'</small>'+
+          '<small class="tp-next">'+(last?'Planende':amount?'Ab '+next.name+' +'+fmtEUR(amount)+' Sondertilgung':fmtEUR(free)+' monatlich frei')+'</small></span></summary>'+
+          '<div class="tp-body"><div class="tp-line">Frei werdende Rate<b>'+fmtEUR(loan.monthlyPayment)+'</b></div>'+
+          controls+'<div class="tp-result">'+preview+impact+'</div></div>';
+        rows.push(card);
+      });
+    });
+    if(!rows.length){root.replaceChildren();return;}
+    root.innerHTML='<div class="tp-heading"><h2>Kreditenden</h2><span>'+loans.size+' offen</span></div>';
+    var list=document.createElement('div');
+    list.className='tp-stack';
+    list.append(...rows);
+    root.appendChild(list);
+    if(rows.length>3){
+      var more=document.createElement('button');
+      more.type='button';more.className='tp-more';
+      function update(){
+        root.dataset.expanded=String(expanded);
+        rows.forEach((card,i)=>{card.hidden=i>=3 && !expanded;});
+        more.textContent=expanded?'Weniger anzeigen ▴':'Alle '+rows.length+' Kredite anzeigen ▾';
+        more.setAttribute('aria-expanded',String(expanded));
+      }
+      more.onclick=function(){expanded=!expanded;update();};
+      list.appendChild(more);
+      update();
+    }
+    root.dataset.months=plan[plan.length-1].totalRemaining<=0.005?plan.length:0;
+  }
+
+  function renderPlanMonths(plan,loans,first){
+    var list=document.getElementById('tilgungList'), toggle=document.getElementById('tpToggle');
+    var old=new Map(Array.from(list.querySelectorAll('details'),el=>[el.dataset.month,el.open]));
+    var key=planDate(first,0).key;
+    var sameMonth=list.dataset.first===key;
+    list.dataset.first=key;
+    var year,html='';
+    plan.forEach(function(m,i){
+      var date=planDate(first,i);
+      if(year!==date.year){
+        year=date.year;
+        html+='<div class="tp-year">'+year+'</div>';
+      }
+      var ends=m.detail.filter(d=>d.remainingAfter<=0.005);
+      var entries=m.detail.filter(d=>d.extra>0.005 || d.remainingAfter<=0.005);
+      var regular=!entries.length;
+      if(regular) entries=m.detail;
+      var rows=entries.map(function(d){
+        var done=d.remainingAfter<=0.005;
+        var base=loans.get(d.id).originalAmount;
+        var pct=done?100:base>0?Math.max(0,Math.min(100,100*(1-d.remainingAfter/base))):0;
+        return '<div class="tp-entry'+(done?' tp-done':'')+'"><div class="tp-line"><b>'+escapeHtml(d.name)+'</b>'+
+          (d.extra>0.005?'<b class="tp-positive">+'+fmtEUR(d.extra)+'</b>':'<b>Rate '+fmtEUR(d.rate)+'</b>')+'</div>'+
+          '<small>'+(done?'✓ Vollständig getilgt':'Restschuld '+fmtEUR(d.remainingAfter))+'</small>'+
+          (base>0||done?'<div class="tp-bar"><i style="width:'+pct+'%"></i></div>':'')+'</div>';
+      }).join('');
+      var sub=i===0?'Aktuell':ends.length?'✓ '+ends.length+(ends.length===1?' Kredit endet':' Kredite enden'):'';
+      var opened=sameMonth && old.has(date.key)?old.get(date.key):i===0;
+      html+='<details class="tp-card tp-month'+(i===0?' tp-current':'')+'" data-month="'+date.key+'"'+(opened?' open':'')+'>'+
+        '<summary><span>'+date.name+'<small>'+sub+'</small></span><b>'+fmtEUR(m.totalPaid)+'</b></summary>'+
+        '<div class="tp-body"><small>'+(regular?'Reguläre Raten':entries.every(d=>d.extra>0.005)?'Sondertilgungen':'Tilgungen')+'</small>'+rows+
+        (i===0?'<button type="button" id="tilgungConfirmButton">✓ Monat abschließen</button>':'')+'</div></details>';
+    });
+    list.innerHTML=html;
+    toggle.hidden=false;
+    function sync(){
+      toggle.textContent=list.querySelector('details:not([open])')?'Alle aufklappen':'Alle zuklappen';
+    }
+    toggle.onclick=function(){
+      var expand=!!list.querySelector('details:not([open])');
+      list.querySelectorAll('details').forEach(el=>{el.open=expand;});
+      sync();
+    };
+    list.onclick=function(){setTimeout(sync,0);};
+    sync();
+  }
+
+  function renderTilgungsplan(change){
+    document.getElementById('tpExtra').textContent=fmtEUR(getTilgungExtra());
+    document.getElementById('tpToggle').hidden=true;
     var extraInput = document.getElementById('tilgungExtraInput');
     if(extraInput && document.activeElement !== extraInput){
       extraInput.value = formatCentsToStr(Math.round(getTilgungExtra()*100));
@@ -3820,79 +3940,10 @@ var nativeStorage = {
         '<div><div class="hero-card-sub-label" style="color:var(--hero-neutral-sub);">Betrag/Monat</div><div class="hero-card-sub-value">'+fmtEUR(totalMonthlyBudget)+'</div></div>'+
       '</div>';
 
-    // Pro Kredit ermitteln, in welchem Monat er (durch die letzte Rate/Extra-
-    // Zahlung dieses Plans) auf 0 faellt.
-    var payoffByLoan = {};
-    plan.forEach(function(m){
-      m.detail.forEach(function(d){
-        if(d.remainingAfter <= 0.005) payoffByLoan[d.id] = { id: d.id, name: d.name, month: m.month, monthLabel: m.monthLabel };
-      });
-    });
-    var payoffList = Object.keys(payoffByLoan).map(function(id){ return payoffByLoan[id]; })
-                            .sort(function(a,b){ return a.month - b.month; });
-    var perLoanEl = document.getElementById('tilgungPerLoanSummary');
-    if(perLoanEl){
-      if(payoffList.length === 0){
-        perLoanEl.innerHTML = '';
-      } else {
-        var openPayoffIds = new Set(Array.from(perLoanEl.querySelectorAll('.loan-payoff-card[open]'), function(card){
-          return card.dataset.payoffLoanId;
-        }));
-        var perLoanHtml = '<h2 class="section-title loan-payoff-heading">Wann welcher Kredit fertig ist</h2>';
-        payoffList.forEach(function(p){
-          var py = Math.floor(p.month/12), pm = p.month % 12;
-          var untilLabel = (py>0 ? py+(py===1?' Jahr':' Jahre') : '') + (py>0 && pm>0 ? ', ' : '') + (pm>0 ? pm+(pm===1?' Monat':' Monate') : (py===0?'diesen Monat':''));
-          var loanForFreed = state.loans.filter(function(l){ return l.id === p.id; })[0];
-          var freedLine = '', pctChipsLine = '';
-          if(loanForFreed && loanForFreed.monthlyPayment > 0){
-            var loanPct = getLoanCarryoverPct(loanForFreed);
-            var freedAmount = roundCents(loanForFreed.monthlyPayment * loanPct / 100);
-            var availableAmount = roundCents(Math.max(0, loanForFreed.monthlyPayment - freedAmount));
-            freedLine = '<div class="loan-payoff-amounts">'+
-              '<span style="color:var(--savings);">+'+fmtEUR(freedAmount)+' zum Extra-Betrag</span>'+
-              '<span style="color:var(--ink-soft);">'+fmtEUR(availableAmount)+' monatlich frei</span>'+
-              '</div>';
-            pctChipsLine = '<div class="loan-carryover-chips" data-loan-id="'+escapeHtml(String(loanForFreed.id))+'">'+
-              [0,25,50,75,100].map(function(v){
-                return '<button type="button" class="loan-carryover-chip'+(v===loanPct?' active':'')+'" data-carryover-value="'+v+'">'+v+'%</button>';
-              }).join('')+
-              '</div>';
-          }
-          var payoffId = String(p.id);
-          perLoanHtml += '<details class="loan-payoff-card" data-payoff-loan-id="'+escapeHtml(payoffId)+'"'+(openPayoffIds.has(payoffId) ? ' open' : '')+'>'+
-                            '<summary><span>'+escapeHtml(p.name)+'</span><span class="loan-payoff-date">'+escapeHtml(p.monthLabel)+'</span></summary>'+
-                            '<div class="loan-payoff-details">'+
-                              '<div>'+(p.month === 0 ? 'Diesen Monat' : 'In '+untilLabel)+'</div>'+
-                              freedLine+
-                              pctChipsLine+
-                            '</div>'+
-                          '</details>';
-        });
-        perLoanEl.innerHTML = perLoanHtml;
-      }
-    }
-
-    var html = '';
-    plan.forEach(function(m, idx){
-      var isCurrent = idx === 0;
-      var loanRows = m.detail.filter(function(d){ return d.extra > 0.005; })
-                              .map(function(d){
-                                return '<div class="ledger-row" style="padding:7px 0 2px;"><span class="row-desc">'+escapeHtml(d.name)+'</span><span class="row-leader"></span><span class="row-amount" style="color:var(--savings);font-size:14px;">+'+fmtEUR(d.extra)+'</span></div>'+
-                                       '<div style="font-size:12px;color:var(--ink-soft);margin:0 0 6px 2px;">Restschuld danach: '+fmtEUR(d.remainingAfter)+'</div>';
-                              }).join('');
-      html += '<div class="vc-card'+(isCurrent?' tilgung-current-month':'')+'" style="cursor:default;">'+
-                '<div class="vc-card-top"><span class="vc-name">'+m.monthLabel+(isCurrent?' · aktuell':'')+'</span><span class="vc-monthly">'+fmtEUR(m.totalPaid)+'</span></div>'+
-                loanRows+
-                (isCurrent ?
-                  '<div class="tilgung-month-action"><span class="action-icon-btn-wrap">'+
-                    '<button type="button" class="action-icon-btn success" id="tilgungConfirmButton">'+
-                      '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>'+
-                      '<span class="action-icon-btn-label">Diesen Monat als erledigt markieren</span>'+
-                    '</button>'+
-                  '</span></div>' : '')+
-              '</div>';
-    });
-    listEl.innerHTML = html;
+    var first=getTilgungCurrentMonth();
+    var loans=new Map(activeLoans.map(loan=>[loan.id,loan]));
+    renderPayoffs(plan,loans,first,change);
+    renderPlanMonths(plan,loans,first);
     var confirmButton = document.getElementById('tilgungConfirmButton');
     if(confirmButton){
       confirmButton.addEventListener('click', async function(){
@@ -5385,18 +5436,20 @@ var nativeStorage = {
   }
 
   function setupTilgungsplan(){
-    document.addEventListener('click', function(e){
-      var chip = e.target.closest('.loan-carryover-chip');
+    var timeline=document.getElementById('tilgungPerLoanSummary');
+    timeline.addEventListener('click',function(e){
+      var chip=e.target.closest('button[data-share]');
       if(!chip) return;
-      var wrap = chip.closest('.loan-carryover-chips');
-      if(!wrap) return;
-      var loanId = wrap.dataset.loanId;
-      var loan = state.loans.filter(function(l){ return l.id === loanId; })[0];
-      if(!loan) return;
-      loan.carryoverPct = parseInt(chip.dataset.carryoverValue, 10);
+      var id=chip.closest('details').dataset.id;
+      var loan=state.loans.find(l=>String(l.id)===id);
+      if(!loan || getLoanCarryoverPct(loan)===Number(chip.dataset.share)) return;
+      var before=Number(timeline.dataset.months);
+      loan.carryoverPct=Number(chip.dataset.share);
       saveState();
-      renderTilgungsplan();
+      renderTilgungsplan({id:id,months:before});
       renderOverviewWidgets();
+      var card=Array.from(timeline.querySelectorAll('details')).find(el=>el.dataset.id===id);
+      if(card) card.querySelector('[aria-pressed="true"]')?.focus({preventScroll:true});
     });
     var input = document.getElementById('tilgungExtraInput');
     if(!input) return;
@@ -6766,6 +6819,11 @@ var nativeStorage = {
     ]},
     { version:207, date:'24.12.2026 · Tilgungsplan', items:[
       'Der Ring zeigt, wie viele deiner erfassten Kredite bereits vollständig getilgt sind.'
+    ]},
+    { version:208, date:'24.12.2026 · Tilgungsplan', items:[
+      'Unter Kreditenden siehst du die nächsten drei Abschlüsse und kannst alle weiteren einblenden.',
+      'Die Vorschau zeigt die Aufteilung deiner frei werdenden Rate und den neuen Zusatzbetrag ab dem Folgemonat.',
+      'Im Tilgungsplan kannst du die Monate einzeln oder alle zusammen aufklappen.'
     ]}
   ];
   var APP_VERSION = CHANGELOG[CHANGELOG.length-1].version;
@@ -8503,6 +8561,81 @@ html[data-theme="dark"] {
 }
 #tilgungSummary .loan-summary-progress strong{font-size:clamp(13px,3.8vw,16px);white-space:nowrap;letter-spacing:-.03em}
 #tilgungSummary .cc-hero-heading:only-child{grid-row:1/-1}
+
+/* Tilgungsplan – Monatskarten und Kreditenden */
+#tilgungsplanSubView{
+ --tp-bg:#fff;--tp-line:#d8e2f1;--tp-blue:#15559b;--tp-soft:#e5efff;--tp-tile:#d5e7ff;
+ --tp-good:#007550;--tp-mint:#e1f6ee;--tp-bar:#88bdfc;
+}
+html[data-theme="dark"] #tilgungsplanSubView{
+ --tp-bg:#252930;--tp-line:#424c5c;--tp-blue:#a7d1ff;--tp-soft:#263b56;--tp-tile:#354e6e;
+ --tp-good:#72edbb;--tp-mint:#193d35;--tp-bar:#98cbff;
+}
+#tilgungsplanSubView .tp-heading,.tp-line,.tp-split{
+ display:flex;align-items:center;justify-content:space-between;gap:8px;
+}
+#tilgungsplanSubView>.tp-heading,.tp-editor{margin-inline:11px}
+#tilgungsplanSubView .tp-heading{margin-block:15px 9px;color:var(--ink-soft);font-size:14px}
+#tilgungsplanSubView .tp-heading h2{margin:0;color:var(--ink);font:800 20px/1.2 var(--sans)}
+#tilgungsplanSubView .tp-card,#tilgungsplanSubView .tp-stack{
+ color:var(--ink);background:var(--tp-bg);border-radius:16px;border:1px solid var(--tp-line);overflow:hidden;
+ font:500 14px/1.35 var(--sans);font-variant-numeric:tabular-nums;
+}
+#tilgungsplanSubView .tp-stack .tp-loan{border:0;border-bottom:1px solid var(--tp-line);border-radius:0}
+#tilgungsplanSubView .tp-card summary{
+ display:flex;position:relative;align-items:center;gap:10px;padding:13px 12px;cursor:pointer;
+ list-style:none;font-weight:730;font-size:clamp(14px,3.8vw,17px);min-height:50px;
+}
+.tp-card summary::-webkit-details-marker{display:none}
+.tp-card summary>span:not(.tp-stamp),.tp-line>b:first-child{min-width:0;flex:1;overflow-wrap:anywhere}
+.tp-line>b:last-child,.tp-card summary>b{flex:none;white-space:nowrap}
+.tp-card:not(.tp-editor) summary::after{
+ content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;
+ transform:rotate(45deg);margin:0 3px 4px;flex:none;transition:transform .18s;
+}
+.tp-loan:not([open]) summary::after{transform:rotate(-45deg);margin-bottom:0}
+.tp-card[open] summary::after{transform:rotate(225deg);margin:4px 3px 0}
+.tp-card[open] summary,.tp-current summary{background:var(--tp-soft)}
+.tp-editor summary svg,#tpToggle,.tp-more,.tp-result em,.tp-current summary small{color:var(--tp-blue)}
+.tp-stamp{position:relative;display:grid;place-items:center;flex:none;width:51px;height:46px;background:var(--tp-tile);border-radius:11px;color:var(--tp-blue);font-size:14px;line-height:1;padding:5px}
+.tp-stamp small{font-size:12px}
+.tp-stamp:before,.tp-stamp:after{content:"";position:absolute;height:55px;width:2px;bottom:100%;background:var(--tp-line)}
+.tp-stamp:after{top:100%;bottom:auto}
+.tp-loan:first-child .tp-stamp:before,.tp-loan[open] .tp-stamp:after,.tp-loan:last-of-type .tp-stamp:after{display:none}
+.tp-stack summary{overflow:hidden}
+.tp-card small{display:block;color:var(--ink-soft);font-weight:500;font-size:12px;margin-top:3px}
+.tp-stamp small{margin:0;color:inherit;font-weight:700}
+.tp-loan:not([open]) .tp-when,.tp-loan[open] .tp-next,.tp-loan:not(:first-child) .tp-next,.tp-card small:empty{display:none}
+.tp-loan .tp-next,.tp-positive,.tp-done small,.tp-month:not(.tp-current) summary small{color:var(--tp-good)}
+.tp-body{padding:14px}
+.tp-body p{margin:15px 0 8px}
+#tilgungsplanSubView .tp-body button,#tpToggle,.tp-more{font:650 13px var(--sans);min-height:40px;border:0;cursor:pointer}
+#tpToggle,.tp-more{background:none;padding:0}
+.tp-more{width:100%;min-height:46px}
+.tp-choices{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-radius:13px;overflow:hidden;border:1px solid var(--tp-line)}
+.tp-choices button{padding:0;background:transparent;color:var(--ink);border-radius:0}
+.tp-choices button+button{box-shadow:inset 1px 0 var(--tp-line)}
+.tp-choices [aria-pressed=true]{background:var(--tp-bar);color:#08254a;border-radius:10px}
+.tp-bar{background:var(--tp-bar);border-radius:20px;overflow:hidden;height:12px;margin:15px 0 10px}
+.tp-bar i{display:block;height:100%;background:var(--tp-good)}
+.tp-split>div{flex:1;font-size:13px}
+.tp-split>div+div{padding-left:12px;border-left:1px solid var(--tp-line)}
+.tp-split>div:before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--tp-bar);margin-right:5px}
+.tp-split>div:first-child:before{background:var(--tp-good)}
+.tp-split>div:first-child b{color:var(--tp-good)}
+.tp-split b,.tp-result b{display:block;font-size:clamp(17px,5vw,22px);margin-top:4px}
+.tp-result{background:var(--tp-soft);border-radius:12px;padding:12px;margin-top:14px;font-weight:650}
+.tp-result em{font-style:normal}
+.tp-year{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--ink-soft);margin:10px 0}
+.tp-year:after{content:"";flex:1;height:1px;background:var(--tp-line)}
+.tp-month{margin-bottom:9px}
+.tp-entry{margin-top:10px}
+.tp-entry .tp-bar{height:5px;background:var(--tp-line);margin:6px 0 0}
+.tp-entry:not(.tp-done) .tp-bar i{background:var(--tp-bar)}
+#tilgungConfirmButton{width:100%;margin-top:15px;background:var(--tp-mint);color:var(--tp-good);border-radius:12px}
+#tilgungsplanSubView .tp-card :focus-visible{outline:2px solid var(--tp-blue);outline-offset:-3px}
+@media(max-width:360px){#tilgungsplanSubView .tp-card summary{gap:7px;padding:11px 9px}.tp-body{padding:11px}.tp-split>div{font-size:12px}}
+@media(prefers-reduced-motion:no-preference){.tp-card[open] .tp-body{animation:tpOpen .18s ease-out}@keyframes tpOpen{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}}
 </style>
 <script>
 (function(){'use strict';
