@@ -3790,7 +3790,7 @@ var nativeStorage = {
     var listEl = document.getElementById('tilgungList');
 
     if(activeLoans.length === 0){
-      summaryEl.innerHTML = emptyPlanHero('Keine laufenden Kredite');
+      summaryEl.innerHTML = emptyPlanHero(state.loans.length ? 'Alle Kredite getilgt' : 'Keine Kredite erfasst');
       listEl.innerHTML = '';
       if(document.getElementById('tilgungPerLoanSummary')) document.getElementById('tilgungPerLoanSummary').innerHTML = '';
       return;
@@ -3814,7 +3814,7 @@ var nativeStorage = {
     summaryEl.innerHTML =
       '<div class="hero-card-label" style="color:var(--hero-neutral-text);">Schuldenfrei in</div>'+
       '<div class="hero-card-value">'+durationLabel+'</div>'+
-      shareRing(roundCents(sum(activeLoans,'remainingBalance')-plan[0].totalRemaining),plan[0].totalPaid,'Tilgung','Tilgungsanteil im ersten Planmonat')+
+      paidLoanCountRing()+
       '<div class="hero-card-sub-row">'+
         '<div><div class="hero-card-sub-label" style="color:var(--hero-neutral-sub);">Planende</div><div class="hero-card-sub-value">'+lastMonth.monthLabel+'</div></div>'+
         '<div><div class="hero-card-sub-label" style="color:var(--hero-neutral-sub);">Betrag/Monat</div><div class="hero-card-sub-value">'+fmtEUR(totalMonthlyBudget)+'</div></div>'+
@@ -3941,9 +3941,20 @@ var nativeStorage = {
     }
   }
 
+  function isFullyPaid(loan){ return loan.remainingBalance <= 0; }
+
+  function paidLoanCountRing(){
+    var total = state.loans.length;
+    if(!total) return renderProgressRing(0,true,'Keine Kredite erfasst','–','getilgt');
+    var paid = state.loans.filter(isFullyPaid).length;
+    var count = paid+' von '+total;
+    var label = total < 10 ? count : paid+'/'+total;
+    return renderProgressRing(100*paid/total,true,count+' vollständig getilgt',label,'getilgt');
+  }
+
   function emptyPlanHero(message){
     return '<div class="hero-card-label">Tilgungsplan</div><div class="hero-card-value">'+message+'</div>'+
-      renderProgressRing(0,true,message,'–','Tilgung');
+      paidLoanCountRing();
   }
 
   function shareRing(part,total,caption,description){
@@ -3979,7 +3990,7 @@ var nativeStorage = {
 
   function renderKredite(){
     var activeLoans = state.loans.filter(function(l){ return l.remainingBalance > 0; });
-    var paidLoans = state.loans.filter(function(l){ return l.remainingBalance <= 0; });
+    var paidLoans = state.loans.filter(isFullyPaid);
 
     var totalRemaining = sum(activeLoans,'remainingBalance');
     var totalOriginal = sum(activeLoans,'originalAmount');
@@ -6752,6 +6763,9 @@ var nativeStorage = {
     { version:206, date:'24.12.2026 · Übersichtskarten', items:[
       'Alle sieben Übersichtskarten haben jetzt den gleichen Aufbau wie die Kreditübersicht.',
       'Die Ringe zeigen je nach Bereich beispielsweise den gebundenen Anteil deiner Einnahmen oder die Tage bis zur Kündigungsfrist.'
+    ]},
+    { version:207, date:'24.12.2026 · Tilgungsplan', items:[
+      'Der Ring zeigt, wie viele deiner erfassten Kredite bereits vollständig getilgt sind.'
     ]}
   ];
   var APP_VERSION = CHANGELOG[CHANGELOG.length-1].version;
@@ -8487,6 +8501,7 @@ html[data-theme="dark"] {
 #tilgungSummary.hero-card .cc-hero-heading .hero-card-value{
   font-size:clamp(18px,4.9vw,25px)!important;white-space:normal!important;
 }
+#tilgungSummary .loan-summary-progress strong{font-size:clamp(13px,3.8vw,16px);white-space:nowrap;letter-spacing:-.03em}
 #tilgungSummary .cc-hero-heading:only-child{grid-row:1/-1}
 </style>
 <script>

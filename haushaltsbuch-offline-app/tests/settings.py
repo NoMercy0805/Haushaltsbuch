@@ -80,10 +80,26 @@ checks="""
       expect(byId('contractSummary').querySelector('.loan-summary-progress strong').textContent==='10','deadline');
       renderUebersicht();renderVariabel();renderKredite();renderTilgungsplan();
       verifyHeroes();
-      for(const [key,pct] of Object.entries({fixed:60,vc:20,pot:25,loan:50,invoice:100,tilgung:100})){
+      for(const [key,pct] of Object.entries({fixed:60,vc:20,pot:25,loan:50,invoice:100})){
         const value=byId(key+'Summary').querySelector('.loan-summary-progress strong').textContent;
         expect(value===pct+' %',key+' '+value);
       }
+      function checkPaid(label,percentage){
+        renderTilgungsplan();
+        applyCardCleanHeroLayout();
+        const ring=byId('tilgungSummary').querySelector('.loan-summary-progress');
+        expect(ring.querySelector('strong').textContent===label,'paid count '+label);
+        const fill=ring.querySelector('.loan-ring-fill');
+        expect(percentage ? fill && fill.style.getPropertyValue('--loan-ring-tip')===(8+percentage*3.6).toFixed(2)+'deg' : !fill,'arc '+label);
+      }
+      checkPaid('0 von 1',0);
+      state.loans=Array.from({length:5},(_,i)=>({...state.loans[0],id:'loan'+i,remainingBalance:i<2?0:1000}));
+      checkPaid('2 von 5',40);
+      verifyHeroes();
+      state.loans.forEach(l=>l.remainingBalance=0);
+      checkPaid('5 von 5',100);
+      state.loans=[];
+      checkPaid('–',0);
       document.title='PASS';
     }catch(error){document.title='FAIL '+error.message}
   });
