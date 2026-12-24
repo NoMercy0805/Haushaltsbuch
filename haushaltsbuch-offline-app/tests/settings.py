@@ -40,6 +40,45 @@ checks="""
           expect(opened('settingsOverlay'),'back '+key);
         }
       }
+      function verifyHeroes(){
+        applyCardCleanHeroLayout();
+        const cards=document.querySelectorAll('.hero-sticky-wrap > .hero-card');
+        expect(cards.length===7,'hero count '+cards.length);
+        const host=document.createElement('div');
+        host.style.cssText='position:absolute;top:0;left:0;width:calc(100vw - 32px)';
+        document.body.appendChild(host);
+        for(const card of cards){
+          const wrap=document.createElement('div');
+          wrap.className='hero-sticky-wrap';
+          wrap.appendChild(card.cloneNode(true));
+          host.appendChild(wrap);
+        }
+        for(const mode of ['light','dark']){
+          document.documentElement.dataset.theme=mode;
+          const ref=host.querySelector('#loanSummary');
+          expect(ref.offsetHeight>160,'reference height '+ref.offsetHeight);
+          host.querySelectorAll('.hero-card').forEach(card=>{
+            const ring=card.querySelector('.cc-hero-heading .loan-summary-progress');
+            expect(ring && ring.offsetWidth>=76 && !/NaN|undefined|Infinity/.test(ring.textContent),'ring '+card.id);
+            expect(card.offsetHeight===ref.offsetHeight && card.offsetWidth===ref.offsetWidth,'size '+card.id+' '+card.offsetHeight+' vs '+ref.offsetHeight);
+            expect(card.scrollWidth<=card.clientWidth+1 && card.scrollHeight<=card.clientHeight+1,'overflow '+card.id);
+          });
+        }
+        host.remove();
+      }
+      verifyHeroes();
+      state.income=[{id:'pay',name:'Lohn',amount:2000}];
+      state.fixedExpenses=[{id:'rent',name:'Miete',amount:1000}];
+      state.loans=[{id:'test',name:'Test',originalAmount:2000,remainingBalance:1000,monthlyPayment:100}];
+      state.variableContributions=[{id:'abc',date:todayISO(),amount:200}];
+      state.variablePayments=[{id:'def',date:todayISO(),amount:50}];
+      state.openInvoices=[{id:'bill',name:'Test',dueDate:todayISO(),amount:40,paid:false}];
+      renderUebersicht();renderVariabel();renderKredite();renderTilgungsplan();
+      verifyHeroes();
+      for(const [key,pct] of Object.entries({fixed:55,pot:25,loan:50,invoice:100,tilgung:100})){
+        const value=byId(key+'Summary').querySelector('.loan-summary-progress strong').textContent;
+        expect(value===pct+' %',key+' '+value);
+      }
       document.title='PASS';
     }catch(error){document.title='FAIL '+error.message}
   });

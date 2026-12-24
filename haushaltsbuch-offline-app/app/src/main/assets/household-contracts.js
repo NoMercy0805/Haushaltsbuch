@@ -146,10 +146,18 @@
       var expanded = new Set(Array.from(list.querySelectorAll('.expanded'),function(card){ return card.dataset.contractId; }));
       var due = deadlines();
       var first = due[0], second = due[1];
+      // The arc counts down the last 30 days. Keep the actual day count outside that window.
+      var days = first ? first.days : 0;
+      var deadlineLabel = !first ? '–' : days === 0 ? 'Heute' : Math.abs(days)>999 ? '999+' : String(Math.abs(days));
+      var deadlineCaption = !first ? 'Frist' : days<0 ? 'überfällig' : days===0 ? 'fällig' : days===1 ? 'Tag übrig' : 'Tage übrig';
+      var deadlineRing = app.renderRing(Math.min(100,Math.max(0,days/30*100)),true,
+        first ? 'Kündigungsfrist '+(days<0?'seit '+(-days)+' Tagen überschritten':days===0?'heute':'in '+days+' Tagen') : 'Keine Kündigungsfrist',
+        deadlineLabel,deadlineCaption);
       el('contractSummary').innerHTML =
         '<div class="hero-card-label">Nächste Kündigungsfrist</div>'+
         '<div class="hero-card-value">'+(first ? fmtDate(first.deadline) : '–')+'</div>'+
         (first ? '<div class="contract-hero-name">'+esc(first.row.name)+'</div>' : '')+
+        deadlineRing+
         '<div class="hero-card-sub-row">'+
           '<div><div class="hero-card-sub-label">Danach</div><div class="hero-card-sub-value">'+
             (second ? fmtDate(second.deadline)+'<span class="contract-hero-name">'+esc(second.row.name)+'</span>' : '–')+'</div></div>'+

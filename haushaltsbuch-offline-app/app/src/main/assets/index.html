@@ -801,37 +801,37 @@
   nav.tabs button:focus-visible{outline-color:var(--neutral-control-ring);}
 
   /* Shared Card Clean component for ALL existing hero cards. */
-  .hero-card:not(#fixedSummary){padding:14px!important;border-radius:19px!important;}
-  .hero-card:not(#fixedSummary) .cc-hero-heading{
+  .hero-sticky-wrap .hero-card{padding:14px!important;border-radius:19px!important;}
+  .hero-sticky-wrap .hero-card .cc-hero-heading{
     display:grid!important;grid-template-columns:46px minmax(0,1fr)!important;
     align-items:center!important;column-gap:12px!important;margin:0 0 14px!important;
   }
-  .hero-card:not(#fixedSummary) .cc-hero-icon{
+  .hero-sticky-wrap .hero-card .cc-hero-icon{
     width:46px!important;height:46px!important;border-radius:14px!important;
     display:flex!important;align-items:center!important;justify-content:center!important;
   }
-  .hero-card:not(#fixedSummary) .cc-hero-title{min-width:0!important;}
-  .hero-card:not(#fixedSummary) .cc-hero-title .hero-card-label{
+  .hero-sticky-wrap .hero-card .cc-hero-title{min-width:0!important;}
+  .hero-sticky-wrap .hero-card .cc-hero-title .hero-card-label{
     font-size:13px!important;line-height:1.35!important;font-weight:650!important;
     margin:0 0 4px!important;max-height:none!important;opacity:1!important;
   }
-  .hero-card:not(#fixedSummary) .cc-hero-title .hero-card-value{
+  .hero-sticky-wrap .hero-card .cc-hero-title .hero-card-value{
     font-size:clamp(24px,6.5vw,34px)!important;line-height:1.2!important;
     margin:0!important;letter-spacing:-.035em!important;font-weight:800!important;
   }
-  .hero-card:not(#fixedSummary) .hero-card-sub-row{
+  .hero-sticky-wrap .hero-card .hero-card-sub-row{
     display:grid!important;grid-template-columns:repeat(auto-fit,minmax(110px,1fr))!important;
     gap:9px!important;max-height:none!important;overflow:visible!important;
   }
-  .hero-card:not(#fixedSummary) .hero-card-sub-row>div{
+  .hero-sticky-wrap .hero-card .hero-card-sub-row>div{
     padding:11px 12px!important;border-radius:12px!important;
     background:var(--cc-tile,rgba(255,255,255,.42))!important;
     border:1px solid var(--cc-edge,rgba(105,105,105,.17))!important;
   }
-  .hero-card:not(#fixedSummary) .hero-card-sub-label{
+  .hero-sticky-wrap .hero-card .hero-card-sub-label{
     font-size:11px!important;line-height:1.3!important;margin:0 0 4px!important;
   }
-  .hero-card:not(#fixedSummary) .hero-card-sub-value{
+  .hero-sticky-wrap .hero-card .hero-card-sub-value{
     font-size:clamp(15px,4vw,19px)!important;font-weight:750!important;line-height:1.2!important;
   }
   .hero-card#loanSummary .cc-hero-heading:has(.loan-summary-progress) {
@@ -890,59 +890,17 @@
     font-size:11px;
   }
   #tilgungSummary .cc-hero-heading{min-height:46px;}
-  html[data-theme="dark"] .hero-card:not(#fixedSummary) .hero-card-sub-row>div{
+  html[data-theme="dark"] .hero-sticky-wrap .hero-card .hero-card-sub-row>div{
     background:var(--cc-tile,rgba(110,110,110,.16))!important;
   }
-  /* Card Clean preview fidelity: compact two-column tiles, icons inline with titles. */
-  #fixedSummary.hero-card{padding:12px!important;border-radius:20px!important;background:var(--cc-bg)!important;}
-  #fixedSummary .combined-bookings-hero{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important;align-items:stretch!important;}
-  #fixedSummary .combined-bookings-hero>div{
-    display:grid!important;grid-template-columns:30px minmax(0,1fr)!important;
-    grid-template-rows:36px auto auto!important;align-content:start!important;
-    column-gap:7px!important;row-gap:8px!important;
-    padding:11px 9px!important;min-height:0!important;
-    border-radius:15px!important;box-shadow:none!important;
-  }
-  #fixedSummary .combined-bookings-hero .cc-hero-icon{
-    grid-column:1!important;grid-row:1!important;
-    width:30px!important;height:30px!important;margin:0!important;border-radius:10px!important;
-  }
-  #fixedSummary .combined-bookings-hero .cc-hero-icon svg{width:19px!important;height:19px!important;}
-  #fixedSummary .combined-bookings-hero .hero-card-label{
-    grid-column:2!important;grid-row:1!important;
-    align-self:center!important;font-size:clamp(10px,2.7vw,13px)!important;
-    font-weight:650!important;line-height:1.2!important;
-    min-height:0!important;max-height:none!important;margin:0!important;overflow:visible!important;
-  }
-  #fixedSummary .combined-bookings-hero .hero-card-value{
-    grid-column:1/-1!important;grid-row:2!important;
-    font-size:clamp(19px,4.6vw,29px)!important;line-height:1.18!important;
-    font-weight:800!important;letter-spacing:-.04em!important;
-    margin:0!important;white-space:nowrap!important;overflow-wrap:normal!important;
-  }
-  #fixedSummary .combined-bookings-hero .cc-hero-mini{
-    grid-column:1/-1!important;grid-row:3!important;
-    margin:0!important;padding:9px 10px!important;
-    border-radius:11px!important;min-width:0!important;
-  }
-  #fixedSummary .combined-bookings-hero .cc-hero-mini .hero-card-sub-label{
-    font-size:clamp(10px,2.5vw,12px)!important;margin:0 0 3px!important;line-height:1.25!important;
-  }
-  #fixedSummary .combined-bookings-hero .cc-hero-mini .hero-card-sub-value{
-    font-size:clamp(14px,3.6vw,19px)!important;line-height:1.2!important;font-weight:750!important;
-  }
-  @media(max-width:360px){
-    #fixedSummary .combined-bookings-hero{gap:6px!important;}
-    #fixedSummary .combined-bookings-hero>div{padding:9px 7px!important;column-gap:5px!important;}
-    #fixedSummary .combined-bookings-hero .hero-card-value{font-size:clamp(17px,4.7vw,22px)!important;}
-  }
+
   /* Detail icon artwork is inserted beside real metrics without changing their values. */
-  .hero-card:not(#fixedSummary) .hero-card-sub-row>div::before{display:none!important;}
-  .hero-card:not(#fixedSummary) .hero-card-sub-row>div{display:grid!important;grid-template-columns:28px minmax(0,1fr)!important;grid-template-rows:auto auto!important;column-gap:10px!important;row-gap:1px!important;}
-  .hero-card:not(#fixedSummary) .cc-detail-icon{grid-column:1!important;grid-row:1/3!important;display:flex;align-items:center;justify-content:center;color:var(--cc-detail-icon,#b873e8)!important;}
-  .hero-card:not(#fixedSummary) .cc-detail-icon svg{width:26px;height:26px;}
-  .hero-card:not(#fixedSummary) .hero-card-sub-row>div .hero-card-sub-label{grid-column:2!important;grid-row:1!important;flex:none!important;}
-  .hero-card:not(#fixedSummary) .hero-card-sub-row>div .hero-card-sub-value{grid-column:2!important;grid-row:2!important;margin:0!important;}
+  .hero-sticky-wrap .hero-card .hero-card-sub-row>div::before{display:none!important;}
+  .hero-sticky-wrap .hero-card .hero-card-sub-row>div{display:grid!important;grid-template-columns:28px minmax(0,1fr)!important;grid-template-rows:auto auto!important;column-gap:10px!important;row-gap:1px!important;}
+  .hero-sticky-wrap .hero-card .cc-detail-icon{grid-column:1!important;grid-row:1/3!important;display:flex;align-items:center;justify-content:center;color:var(--cc-detail-icon,#b873e8)!important;}
+  .hero-sticky-wrap .hero-card .cc-detail-icon svg{width:26px;height:26px;}
+  .hero-sticky-wrap .hero-card .hero-card-sub-row>div .hero-card-sub-label{grid-column:2!important;grid-row:1!important;flex:none!important;}
+  .hero-sticky-wrap .hero-card .hero-card-sub-row>div .hero-card-sub-value{grid-column:2!important;grid-row:2!important;margin:0!important;}
   #invoiceSummary{--cc-detail-icon:#b36de7;}
   #vcSummary{--cc-detail-icon:#e6577d;}
   #potSummary{--cc-detail-icon:#32b983;}
@@ -953,55 +911,37 @@
   .hero-card::before{content:""!important;position:absolute!important;z-index:0!important;pointer-events:none!important;top:-88px!important;right:-66px!important;width:215px!important;height:185px!important;border-radius:38% 0 48% 62%!important;transform:rotate(-24deg)!important;background:var(--cc-splash,linear-gradient(135deg,rgba(255,255,255,.05),rgba(164,164,164,.3)))!important;}
   .hero-card::after{content:""!important;position:absolute!important;inset:0!important;z-index:0!important;pointer-events:none!important;background:linear-gradient(115deg,rgba(255,255,255,.075),transparent 65%)!important;}
   .hero-card>*{position:relative;z-index:1;}
-  .hero-card:not(#fixedSummary) .cc-hero-icon{
+  .hero-sticky-wrap .hero-card .cc-hero-icon{
     width:60px!important;height:60px!important;border-radius:22px!important;
     background:var(--cc-icon-gradient,linear-gradient(145deg,#858585,#555555))!important;
     color:#fff!important;box-shadow:0 6px 14px rgba(0,0,0,.13)!important;
   }
-  .hero-card:not(#fixedSummary) .cc-hero-icon svg{width:30px!important;height:30px!important;stroke-width:2.1!important;}
-  .hero-card:not(#fixedSummary) .cc-hero-heading{grid-template-columns:60px minmax(0,1fr)!important;column-gap:15px!important;margin-bottom:17px!important;}
-  .hero-card:not(#fixedSummary) .hero-card-sub-row>div{display:flex!important;align-items:center!important;gap:10px!important;padding:13px 11px!important;background:var(--cc-detail,rgba(255,255,255,.16))!important;}
-  .hero-card:not(#fixedSummary) .hero-card-sub-row>div::before{content:"";display:block;flex:0 0 28px;width:28px;height:28px;background:var(--cc-detail-icon,#c48cf5);mask:var(--cc-detail-mask,none) center/contain no-repeat;}
-  .hero-card:not(#fixedSummary) .hero-card-sub-row>div:has(.hero-card-sub-label){flex-wrap:wrap;}
-  .hero-card:not(#fixedSummary) .hero-card-sub-row>div .hero-card-sub-label{flex:1 1 calc(100% - 40px);margin:0!important;}
-  .hero-card:not(#fixedSummary) .hero-card-sub-row>div .hero-card-sub-value{margin-left:38px;}
+  .hero-sticky-wrap .hero-card .cc-hero-icon svg{width:30px!important;height:30px!important;stroke-width:2.1!important;}
+  .hero-sticky-wrap .hero-card .cc-hero-heading{grid-template-columns:60px minmax(0,1fr)!important;column-gap:15px!important;margin-bottom:17px!important;}
+  .hero-sticky-wrap .hero-card .hero-card-sub-row>div{display:flex!important;align-items:center!important;gap:10px!important;padding:13px 11px!important;background:var(--cc-detail,rgba(255,255,255,.16))!important;}
+  .hero-sticky-wrap .hero-card .hero-card-sub-row>div::before{content:"";display:block;flex:0 0 28px;width:28px;height:28px;background:var(--cc-detail-icon,#c48cf5);mask:var(--cc-detail-mask,none) center/contain no-repeat;}
+  .hero-sticky-wrap .hero-card .hero-card-sub-row>div:has(.hero-card-sub-label){flex-wrap:wrap;}
+  .hero-sticky-wrap .hero-card .hero-card-sub-row>div .hero-card-sub-label{flex:1 1 calc(100% - 40px);margin:0!important;}
+  .hero-sticky-wrap .hero-card .hero-card-sub-row>div .hero-card-sub-value{margin-left:38px;}
   #invoiceSummary{--cc-bg:linear-gradient(120deg,#f5e6ff,#eed9fc)!important;--cc-splash:linear-gradient(140deg,#e6c1ff,#c88af4);--cc-icon-gradient:linear-gradient(135deg,#ce90f9,#9144d8);--cc-detail:rgba(218,174,247,.25);--cc-detail-icon:#a65adf;}
   #vcSummary{--cc-bg:linear-gradient(120deg,#fff0f3,#ffdbe5)!important;--cc-splash:linear-gradient(140deg,#ffb5ca,#ff7799);--cc-icon-gradient:linear-gradient(135deg,#ff8eaa,#f03661);--cc-detail:rgba(250,154,183,.20);--cc-detail-icon:#e54f78;}
   #potSummary{--cc-bg:linear-gradient(120deg,#e9fff5,#d6f7e6)!important;--cc-splash:linear-gradient(140deg,#b6f5d9,#71dba8);--cc-icon-gradient:linear-gradient(135deg,#83e6ba,#12a86b);--cc-detail:rgba(102,205,157,.17);}
   #loanSummary,#tilgungSummary{--cc-splash:linear-gradient(140deg,#ffc5b6,#f37d67);--cc-icon-gradient:linear-gradient(135deg,#d24c39,#a92c20);--cc-detail:rgba(221,91,67,.14);--cc-detail-icon:#a93626;}
-  #fixedSummary.hero-card{--cc-bg:transparent!important;background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;}
-  #fixedSummary::before,#fixedSummary::after{display:none!important;}
-  #fixedSummary .combined-bookings-hero>div{position:relative!important;overflow:hidden!important;isolation:isolate!important;min-height:0!important;border-radius:20px!important;padding:14px 11px!important;box-shadow:0 5px 16px rgba(0,0,0,.13)!important;}
-  #fixedSummary .combined-bookings-hero>div::before{content:"";position:absolute;z-index:-1;top:-58px;right:-55px;width:150px;height:140px;border-radius:40% 0 55% 60%;transform:rotate(-25deg);background:var(--cc-splash)!important;}
-  #fixedSummary .combined-bookings-hero>div:first-child{background:linear-gradient(130deg,#e5fff2,#d4f8e6)!important;--cc-splash:linear-gradient(140deg,#c3f9dd,#8ee9bd);--cc-icon-gradient:linear-gradient(135deg,#85e5b9,#10ae72);}
-  #fixedSummary .combined-bookings-hero>div:last-child{background:linear-gradient(130deg,#e8f5ff,#d5eaff)!important;--cc-splash:linear-gradient(140deg,#c2dfff,#85b9ef);--cc-icon-gradient:linear-gradient(135deg,#3b86ce,#20538f);}
-  #fixedSummary .combined-bookings-hero .cc-hero-icon{width:44px!important;height:44px!important;border-radius:50%!important;background:var(--cc-icon-gradient)!important;color:#fff!important;box-shadow:0 4px 11px rgba(0,0,0,.12)!important;}
-  #fixedSummary .combined-bookings-hero .cc-hero-icon svg{width:25px!important;height:25px!important;}
-  #fixedSummary .combined-bookings-hero>div{grid-template-columns:44px minmax(0,1fr)!important;grid-template-rows:44px auto auto!important;}
-  #fixedSummary .combined-bookings-hero .hero-card-label{font-size:clamp(11px,2.8vw,14px)!important;color:#222222!important;}
-  #fixedSummary .combined-bookings-hero .hero-card-value{font-size:clamp(19px,4.5vw,30px)!important;color:#191919!important;}
-  #fixedSummary .combined-bookings-hero .cc-hero-mini{background:rgba(255,255,255,.34)!important;border:1px solid rgba(255,255,255,.27)!important;min-height:52px!important;}
-  #fixedSummary .combined-bookings-hero .cc-hero-mini .hero-card-sub-label{color:#505050!important;}
-  #fixedSummary .combined-bookings-hero .cc-hero-mini .hero-card-sub-value{color:#282828!important;}
+
   html[data-theme="dark"] #invoiceSummary{--cc-bg:linear-gradient(120deg,#392255,#281a43)!important;--cc-splash:linear-gradient(140deg,#9046ce,#55267f);--cc-detail:rgba(161,96,213,.18);}
   html[data-theme="dark"] #vcSummary{--cc-bg:linear-gradient(120deg,#532539,#361e32)!important;--cc-splash:linear-gradient(140deg,#e74470,#902a4f);--cc-detail:rgba(226,81,121,.17);}
   html[data-theme="dark"] #potSummary{--cc-bg:linear-gradient(120deg,#104b38,#123329)!important;--cc-splash:linear-gradient(140deg,#1ebf77,#126a50);--cc-detail:rgba(36,169,105,.19);}
   html[data-theme="dark"] #loanSummary,html[data-theme="dark"] #tilgungSummary{--cc-splash:linear-gradient(140deg,#a84032,#652922);--cc-detail:rgba(220,98,79,.16);--cc-detail-icon:#ffa493;}
-  html[data-theme="dark"] #fixedSummary .combined-bookings-hero>div:first-child{background:linear-gradient(130deg,#075039,#07352d)!important;--cc-splash:linear-gradient(140deg,#139c63,#0a6949);}
-  html[data-theme="dark"] #fixedSummary .combined-bookings-hero>div:last-child{background:linear-gradient(130deg,#174171,#10294c)!important;--cc-splash:linear-gradient(140deg,#356fa8,#203c64);}
-  html[data-theme="dark"] #fixedSummary .combined-bookings-hero .hero-card-label,html[data-theme="dark"] #fixedSummary .combined-bookings-hero .hero-card-value,html[data-theme="dark"] #fixedSummary .combined-bookings-hero .cc-hero-mini .hero-card-sub-value{color:#fff!important;}
-  html[data-theme="dark"] #fixedSummary .combined-bookings-hero .cc-hero-mini .hero-card-sub-label{color:#dddddd!important;}
-  html[data-theme="dark"] #fixedSummary .combined-bookings-hero .cc-hero-mini{background:rgba(255,255,255,.08)!important;border-color:rgba(255,255,255,.07)!important;}
 
   /* Card Clean corner flourish: soft, flowing highlight instead of a solid geometric blob. */
-  .hero-card:not(#fixedSummary)::before{
+  .hero-sticky-wrap .hero-card::before{
     top:-58px!important;right:-44px!important;width:165px!important;height:142px!important;
     border-radius:48% 0 0 78%!important;transform:rotate(-16deg)!important;
     background:var(--cc-splash)!important;opacity:.76!important;
     -webkit-mask-image:linear-gradient(145deg,#000 24%,rgba(0,0,0,.85) 62%,transparent 100%)!important;
     mask-image:linear-gradient(145deg,#000 24%,rgba(0,0,0,.85) 62%,transparent 100%)!important;
   }
-  .hero-card:not(#fixedSummary)::after{
+  .hero-sticky-wrap .hero-card::after{
     content:""!important;position:absolute!important;pointer-events:none!important;
     inset:auto -12px 0 auto!important;width:130px!important;height:95px!important;
     background:radial-gradient(ellipse at top right,var(--cc-glow,rgba(255,133,169,.16)),transparent 72%)!important;
@@ -1013,26 +953,13 @@
   #loanSummary,#tilgungSummary{--cc-glow:rgba(233,104,82,.16);}
   #contractSummary{--cc-splash:linear-gradient(140deg,#ffe4a3,#efb257);--cc-icon-gradient:linear-gradient(135deg,#b27419,#87500c);--cc-detail:rgba(228,166,63,.17);--cc-detail-icon:#8c570e;--cc-glow:rgba(230,166,55,.15);}
   html[data-theme="dark"] #contractSummary{--cc-splash:linear-gradient(140deg,#956321,#5f401c);--cc-detail-icon:#ffca72;}
-  html[data-theme="dark"] .hero-card:not(#fixedSummary)::before{opacity:.58!important;}
-  #fixedSummary .combined-bookings-hero>div::before{
-    top:-48px!important;right:-37px!important;width:120px!important;height:112px!important;
-    border-radius:48% 0 0 78%!important;transform:rotate(-15deg)!important;opacity:.70!important;
-    -webkit-mask-image:linear-gradient(145deg,#000 25%,transparent 100%)!important;
-    mask-image:linear-gradient(145deg,#000 25%,transparent 100%)!important;
-  }
+  html[data-theme="dark"] .hero-sticky-wrap .hero-card::before{opacity:.58!important;}
 
   /* Flush Card Clean corner accent: seamless at top and right card edges. */
-  .hero-card:not(#fixedSummary)::before{
+  .hero-sticky-wrap .hero-card::before{
     top:0!important;right:0!important;width:39%!important;height:47%!important;
     border-radius:0 0 0 100%!important;transform:none!important;
     opacity:.70!important;
-    -webkit-mask-image:linear-gradient(140deg,#000 0%,#000 45%,transparent 100%)!important;
-    mask-image:linear-gradient(140deg,#000 0%,#000 45%,transparent 100%)!important;
-  }
-  #fixedSummary .combined-bookings-hero>div::before{
-    top:0!important;right:0!important;width:45%!important;height:43%!important;
-    border-radius:0 0 0 100%!important;transform:none!important;
-    opacity:.65!important;
     -webkit-mask-image:linear-gradient(140deg,#000 0%,#000 45%,transparent 100%)!important;
     mask-image:linear-gradient(140deg,#000 0%,#000 45%,transparent 100%)!important;
   }
@@ -1554,9 +1481,6 @@ html[data-theme="dark"] :is(#settingsOverlay,[id^="settingsSubOverlay-"],#whatsN
         <span class="beta-balance-label">Kontostand</span>
       </div>
     </div>
-
-
-
 
     <div id="fabBackdrop" class="fab-backdrop"></div>
     <div id="fabSpeedDial" class="fab-speed-dial">
@@ -3214,16 +3138,15 @@ var nativeStorage = {
     var fixedActiveLoans = state.loans.filter(function(l){ return l.remainingBalance > 0; });
     var fixedAutoTotal = sum(fixedActiveLoans, 'monthlyPayment') + getTilgungExtra() + sum(state.variableCosts, 'monthlyAmount');
     document.getElementById('fixedSummary').innerHTML =
-      '<div class="combined-bookings-hero">'+
-        '<div><div class="hero-card-label" style="color:var(--hero-neutral-text);">Einnahmen gesamt</div>'+
-        '<div class="hero-card-value">'+fmtEUR(sum(state.income,'amount'))+'</div>'+
-        '<div class="hero-card-sub-label" style="color:var(--hero-neutral-sub);margin-top:12px;">Monatlicher Rest</div>'+
-        '<div class="hero-card-sub-value">'+fmtEUR(heroRest)+'</div></div>'+
-        '<div><div class="hero-card-label" style="color:var(--hero-neutral-text);">Fixkosten gesamt</div>'+
-        '<div class="hero-card-value">'+fmtEUR(fixedManualTotal)+'</div>'+
-        '<div class="hero-card-sub-label" style="color:var(--hero-neutral-sub);margin-top:12px;">Inkl. automatisch</div>'+
-        '<div class="hero-card-sub-value">'+fmtEUR(fixedManualTotal+fixedAutoTotal)+'</div></div>'+
+      '<div class="hero-card-label">Monatlicher Rest</div>'+
+      '<div class="hero-card-value">'+fmtEUR(heroRest)+'</div>'+
+      '<span class="hero-note">Manuell: '+fmtEUR(fixedManualTotal)+'</span>'+
+      shareRing(fixedManualTotal+fixedAutoTotal,heroIncomeTotal,'gebunden','Anteil aller Fixkosten am Einkommen')+
+      '<div class="hero-card-sub-row">'+
+        '<div><div class="hero-card-sub-label">Einnahmen</div><div class="hero-card-sub-value">'+fmtEUR(heroIncomeTotal)+'</div></div>'+
+        '<div><div class="hero-card-sub-label">Fixkosten gesamt</div><div class="hero-card-sub-value">'+fmtEUR(fixedManualTotal+fixedAutoTotal)+'</div></div>'+
       '</div>';
+
     renderInvoices();
   }
 
@@ -3242,9 +3165,10 @@ var nativeStorage = {
     document.getElementById('invoiceSummary').innerHTML =
       '<div class="hero-card-label" style="color:var(--hero-neutral-text);">Offene Rechnungen diesen Monat</div>'+
       '<div class="hero-card-value">'+fmtEUR(monthTotal)+'</div>'+
+      shareRing(monthTotal,allOpenTotal,'im Monat','Anteil dieses Monats an allen offenen Rechnungsbeträgen')+
       '<div class="hero-card-sub-row">'+
         '<div><div class="hero-card-sub-label" style="color:var(--hero-neutral-sub);">Folgemonat</div><div class="hero-card-sub-value">'+fmtEUR(nextMonthTotal)+'</div></div>'+
-        '<div><div class="hero-card-sub-label" style="color:var(--hero-neutral-sub);">Alle offenen Rechnungen</div><div class="hero-card-sub-value">'+fmtEUR(allOpenTotal)+'</div></div>'+
+        '<div><div class="hero-card-sub-label" style="color:var(--hero-neutral-sub);">Offen gesamt</div><div class="hero-card-sub-value">'+fmtEUR(allOpenTotal)+'</div></div>'+
       '</div>';
 
     var container = document.getElementById('invoiceList');
@@ -3400,6 +3324,7 @@ var nativeStorage = {
     document.getElementById('potSummary').innerHTML =
       '<div class="hero-card-label" style="color:var(--hero-neutral-text);">Rest im Spartopf</div>'+
       '<div class="hero-card-value">'+fmtEUR(potBalance)+'</div>'+
+      shareRing(paymentTotal,contribTotal,'verbraucht','Anteil der Ausgaben am Spartopf inklusive Übertrag')+
       '<div class="hero-card-sub-row">'+
         '<div><div class="hero-card-sub-label" style="color:var(--hero-neutral-sub);">Eingezahlt</div><div class="hero-card-sub-value">'+fmtEUR(contribTotal)+'</div></div>'+
         '<div><div class="hero-card-sub-label" style="color:var(--hero-neutral-sub);">Ausgegeben</div><div class="hero-card-sub-value">'+fmtEUR(paymentTotal)+'</div></div>'+
@@ -3427,6 +3352,7 @@ var nativeStorage = {
     document.getElementById('vcSummary').innerHTML =
       '<div class="hero-card-label" style="color:var(--hero-neutral-text);">Monatlicher Sparbedarf</div>'+
       '<div class="hero-card-value">'+fmtEUR(sum(state.variableCosts,'monthlyAmount'))+'</div>'+
+      shareRing(yearlyBuffer,monthlyNeed*12,'Puffer','Pufferanteil am jährlichen Sparbedarf')+
       '<div class="hero-card-sub-row">'+
         '<div><div class="hero-card-sub-label" style="color:var(--hero-neutral-sub);">Kostenarten</div><div class="hero-card-sub-value" style="flex:0 0 calc(100% - 38px);margin-left:38px;">'+state.variableCosts.length+'</div></div>'+
         '<div><div class="hero-card-sub-label" style="color:var(--hero-neutral-sub);">Puffer / Jahr</div><div class="hero-card-sub-value" style="color:var(--ink);">'+fmtEUR(yearlyBuffer)+'</div></div>'+
@@ -3864,7 +3790,7 @@ var nativeStorage = {
     var listEl = document.getElementById('tilgungList');
 
     if(activeLoans.length === 0){
-      summaryEl.innerHTML = '<div class="empty-state" style="padding:6px 4px;">Keine laufenden Kredite - nichts zu tilgen. 🎉</div>';
+      summaryEl.innerHTML = emptyPlanHero('Keine laufenden Kredite');
       listEl.innerHTML = '';
       if(document.getElementById('tilgungPerLoanSummary')) document.getElementById('tilgungPerLoanSummary').innerHTML = '';
       return;
@@ -3874,7 +3800,7 @@ var nativeStorage = {
     var totalMonthlyBudget = activeLoans.reduce(function(s,l){ return s+l.monthlyPayment; }, 0) + extra;
 
     if(plan.length === 0){
-      summaryEl.innerHTML = '<div class="empty-state" style="padding:6px 4px;">Betrag zu niedrig, um die Kredite abzuzahlen.</div>';
+      summaryEl.innerHTML = emptyPlanHero('Keine Tilgung mit dieser Rate');
       listEl.innerHTML = '';
       if(document.getElementById('tilgungPerLoanSummary')) document.getElementById('tilgungPerLoanSummary').innerHTML = '';
       return;
@@ -3888,8 +3814,9 @@ var nativeStorage = {
     summaryEl.innerHTML =
       '<div class="hero-card-label" style="color:var(--hero-neutral-text);">Schuldenfrei in</div>'+
       '<div class="hero-card-value">'+durationLabel+'</div>'+
-      '<div class="hero-card-sub-row">'+
-        '<div><div class="hero-card-sub-label" style="color:var(--hero-neutral-sub);">Voraussichtlich fertig</div><div class="hero-card-sub-value">'+lastMonth.monthLabel+'</div></div>'+
+      '<div class="hero-card-value">'+durationLabel+'</div>'+
+      shareRing(roundCents(sum(activeLoans,'remainingBalance')-plan[0].totalRemaining),plan[0].totalPaid,'Tilgung','Tilgungsanteil im ersten Planmonat')+
+        '<div><div class="hero-card-sub-label" style="color:var(--hero-neutral-sub);">Planende</div><div class="hero-card-sub-value">'+lastMonth.monthLabel+'</div></div>'+
         '<div><div class="hero-card-sub-label" style="color:var(--hero-neutral-sub);">Betrag/Monat</div><div class="hero-card-sub-value">'+fmtEUR(totalMonthlyBudget)+'</div></div>'+
       '</div>';
 
@@ -4014,7 +3941,22 @@ var nativeStorage = {
     }
   }
 
-  function renderProgressRing(pct, summary, description, displayLabel){
+  function emptyPlanHero(message){
+    return '<div class="hero-card-label">Tilgungsplan</div><div class="hero-card-value">'+message+'</div>'+
+      renderProgressRing(0,true,message,'–','Tilgung');
+  }
+
+  function shareRing(part,total,caption,description){
+    if(!(total>0) || !Number.isFinite(part) || !Number.isFinite(total)){
+      return renderProgressRing(0,true,description+': keine Bezugsgröße','–',caption);
+    }
+    var ratio=part/total*100;
+    var label=Math.round(ratio)+' %';
+    if(Math.abs(ratio)>=1000) label=ratio<0?'−999+':'999+';
+    return renderProgressRing(Math.min(100,Math.max(0,ratio)),true,description+': '+Math.round(ratio)+' Prozent',label,caption);
+  }
+
+  function renderProgressRing(pct, summary, description, displayLabel, caption){
     var label = displayLabel || pct.toFixed(0)+' %';
     var ariaLabel = displayLabel ? description : label+' '+(description || 'abbezahlt');
     var fill = '';
@@ -4031,7 +3973,7 @@ var nativeStorage = {
       '</svg>'+
       fill+
       '<strong>'+label+'</strong>'+
-      (summary ? '<span>abbezahlt</span>' : '')+
+      (summary ? '<span>'+caption+'</span>' : '')+
     '</div>';
   }
 
@@ -4042,11 +3984,10 @@ var nativeStorage = {
     var totalRemaining = sum(activeLoans,'remainingBalance');
     var totalOriginal = sum(activeLoans,'originalAmount');
     var totalMonthly = sum(activeLoans,'monthlyPayment');
-    var totalPct = totalOriginal > 0 ? Math.min(100, Math.max(0, (totalOriginal-totalRemaining)/totalOriginal*100)) : 0;
     document.getElementById('loanSummary').innerHTML =
       '<div class="hero-card-label" style="color:var(--hero-neutral-text);">Restschuld gesamt</div>'+
       '<div class="hero-card-value">'+fmtEUR(totalRemaining)+'</div>'+
-      (totalOriginal > 0 ? renderProgressRing(totalPct, true) : '')+
+      shareRing(totalOriginal-totalRemaining,totalOriginal,'abbezahlt','Abbezahlter Anteil der laufenden Kredite')+
       '<div class="hero-card-sub-row">'+
         '<div><div class="hero-card-sub-label" style="color:var(--hero-neutral-sub);">Kreditsumme</div><div class="hero-card-sub-value">'+fmtEUR(totalOriginal)+'</div></div>'+
         '<div><div class="hero-card-sub-label" style="color:var(--hero-neutral-sub);">Raten/Monat</div><div class="hero-card-sub-value">'+fmtEUR(totalMonthly)+'</div></div>'+
@@ -4227,6 +4168,7 @@ var nativeStorage = {
   /* Card Clean: einheitliche Symbol-/Kachelstruktur fuer bestehende Hero-Karten. */
   function applyCardCleanHeroLayout(){
     var icons = {
+      fixedSummary:'<path d="M4 5h16M4 12h16M4 19h16"/>',
       contractSummary:'<path d="M7 3h8l4 4v12a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM15 3v5h4M8 12h8M8 16h6"/>',
       invoiceSummary:'<path d="M7 3h8l4 4v12a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M15 3v4a1 1 0 0 0 1 1h3"/><path d="m9 14 2 2 4-4"/>',
       vcSummary:'<circle cx="9" cy="20" r="1"/><circle cx="19" cy="20" r="1"/><path d="M2 3h2l3.4 12.4a2 2 0 0 0 2 1.6h9.4a2 2 0 0 0 2-1.6L23 7H6"/>',
@@ -4256,10 +4198,11 @@ var nativeStorage = {
       heading.appendChild(text);
       text.appendChild(label);
       text.appendChild(value);
-      if(card.id === 'contractSummary'){
-        var name = card.querySelector('.contract-hero-name');
-        if(name) text.appendChild(name);
-      }
+      var note=card.querySelector(':scope > .contract-hero-name, :scope > .hero-note');
+      if(note) text.appendChild(note);
+
+
+
       var progress=card.querySelector('.loan-summary-progress');
       if(progress) heading.appendChild(progress);
     });
@@ -4280,33 +4223,6 @@ var nativeStorage = {
         tile.insertBefore(icon,tile.firstChild);
       });
     });
-    var fixed=document.getElementById('fixedSummary');
-    if(fixed){
-      var columns=fixed.querySelectorAll('.combined-bookings-hero > div');
-      var fixedIcons=[
-        '<path d="M12 20V4M6 10l6-6 6 6"/>',
-        '<path d="M4 8h15m0 0-4-4m4 4-4 4M20 16H5m0 0 4-4m-4 4 4 4"/>'
-      ];
-      Array.prototype.forEach.call(columns,function(col,i){
-        if(col.querySelector('.cc-hero-icon')) return;
-        var label=col.querySelector('.hero-card-label');
-        if(label){
-          var icon=document.createElement('span');
-          icon.className='cc-hero-icon';
-          icon.innerHTML=svg(fixedIcons[i] || fixedIcons[1]);
-          label.parentNode.insertBefore(icon,label);
-        }
-        var sub=col.querySelector('.hero-card-sub-label');
-        var val=col.querySelector('.hero-card-sub-value');
-        if(sub && val){
-          var tile=document.createElement('div');
-          tile.className='cc-hero-mini';
-          sub.parentNode.insertBefore(tile,sub);
-          tile.appendChild(sub);
-          tile.appendChild(val);
-        }
-      });
-    }
   }
 
   function renderAll(){
@@ -4357,11 +4273,10 @@ var nativeStorage = {
         pending=true;
         Promise.resolve().then(function(){
           pending=false;
-          if(el.querySelector('.hero-card-label') && !el.querySelector('.cc-hero-heading') && id!=='fixedSummary'){
-            applyCardCleanHeroLayout();
-          }else if(id==='fixedSummary' && Array.prototype.some.call(el.querySelectorAll('.combined-bookings-hero > div'),function(col){return !col.querySelector('.cc-hero-icon');})){
+          if(el.querySelector('.hero-card-label') && !el.querySelector('.cc-hero-heading')){
             applyCardCleanHeroLayout();
           }
+
         });
       });
       observer.observe(el,{childList:true,subtree:true});
@@ -6833,6 +6748,10 @@ var nativeStorage = {
       'Die Einstellungen sind jetzt in „App & Anzeige“, „Finanzen“ und „Datenverwaltung“ gegliedert.',
       'Nach einem Update siehst du die wichtigsten Änderungen beim ersten Start.',
       'In der Update-Historie kannst du frühere Änderungen einzeln aufklappen.'
+    ]},
+    { version:206, date:'24.12.2026 · Übersichtskarten', items:[
+      'Alle sieben Übersichtskarten haben jetzt den gleichen Aufbau wie die Kreditübersicht.',
+      'Die Ringe zeigen je nach Bereich beispielsweise den gebundenen Anteil deiner Einnahmen oder die Tage bis zur Kündigungsfrist.'
     ]}
   ];
   var APP_VERSION = CHANGELOG[CHANGELOG.length-1].version;
@@ -8527,6 +8446,48 @@ html[data-theme="dark"] {
   padding:8px 12px;
   border-radius:10px;
 }
+
+/* Gemeinsame Maße aller sieben Kopfkarten, einschließlich leerer Zustände. */
+#fixedSummary{--cc-splash:linear-gradient(140deg,#afe0ff,#579bfb);--cc-detail-icon:var(--primary);--cc-detail:rgba(70,144,238,.12);--cc-glow:rgba(72,144,241,.14)}
+.hero-sticky-wrap .hero-card[id]{
+  --diameter:clamp(76px,23vw,96px);
+  display:grid!important;grid-template-rows:var(--diameter) 82px;gap:14px;
+  padding:14px!important;box-sizing:border-box;width:100%;min-width:0;
+}
+.hero-sticky-wrap .hero-card[id] .cc-hero-heading{
+  grid-template-columns:minmax(0,1fr) var(--diameter)!important;
+  column-gap:12px!important;margin:0!important;align-items:center!important;
+}
+.hero-sticky-wrap .hero-card[id] .cc-hero-icon{display:none!important}
+.hero-sticky-wrap .hero-card[id] .loan-summary-progress{
+  width:var(--diameter);height:var(--diameter);font-size:clamp(9px,2.52vw,11px);
+}
+.hero-sticky-wrap .loan-summary-progress strong{font-size:clamp(16px,4.7vw,21px)}
+.hero-sticky-wrap .hero-card[id] .hero-card-sub-row{
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;max-height:none!important;margin:0!important;
+}
+.hero-sticky-wrap .hero-card[id] .hero-card-sub-row>div{
+  display:grid!important;grid-template-columns:22px minmax(0,1fr)!important;
+  grid-template-rows:28px auto!important;align-content:center!important;align-items:center!important;
+  gap:3px 6px!important;padding:7px 9px!important;min-width:0;box-sizing:border-box;
+}
+.hero-sticky-wrap .hero-card[id] .cc-detail-icon{grid-row:1!important}
+.hero-sticky-wrap .hero-card[id] .cc-detail-icon svg{width:21px;height:21px}
+.hero-sticky-wrap .hero-card[id] .hero-card-sub-row>div .hero-card-sub-label{
+  font-size:clamp(10px,2.8vw,12px)!important;line-height:1.15!important;white-space:normal!important;margin:0!important;
+}
+.hero-sticky-wrap .hero-card[id] .hero-card-sub-row>div .hero-card-sub-value{
+  grid-column:1/-1!important;margin:0!important;min-width:0!important;
+  font-size:clamp(14px,4vw,18px)!important;line-height:1.15!important;
+}
+.hero-sticky-wrap .hero-note,.hero-sticky-wrap .contract-hero-name{
+  display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  font-size:12px;color:var(--ink-soft);margin-top:3px;
+}
+#tilgungSummary.hero-card .cc-hero-heading .hero-card-value{
+  font-size:clamp(18px,4.9vw,25px)!important;white-space:normal!important;
+}
+#tilgungSummary .cc-hero-heading:only-child{grid-row:1/-1}
 </style>
 <script>
 (function(){'use strict';
